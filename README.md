@@ -89,6 +89,8 @@ and CDESK is built. Otherwise everything runs as subagents inside one session.
 | **planner** | main | Spec + phased plan with departments, file ownership, acceptance criteria |
 | **designer** | main | Visual/UX direction and UI files |
 | **reviewer** | main | Final critical review |
+| **animator** | main | Motion, game feel, UI transitions (`animation` skill) |
+| **librarian** | Sonnet | Shared `library/` of reusable code, assets and lessons: finds before, harvests after |
 | **builder** | Sonnet | Implements one task in its own files, self-checks |
 | **tester** | Sonnet | Runs things to verify; never fixes code |
 | **debugger** | Sonnet | Root-causes and fixes failures |

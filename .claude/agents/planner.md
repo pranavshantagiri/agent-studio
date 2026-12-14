@@ -67,7 +67,8 @@ Also give every task a `"department"` field. Common departments: `engine` (found
 - Typical shape: **P1 Foundation** (scaffold, config, shared types/interfaces) → **P2 Core features**
   (parallel) → **P3 Integration & polish** → **P4 Verification** (tests, QA). Adapt to the idea; a
   3D scene or a document project gets different phases.
-- `agent` is one of: `researcher`, `designer`, `builder`, `tester`, `debugger`, `reviewer`.
+- `agent` is one of: `researcher`, `designer`, `animator`, `librarian`, `builder`, `tester`, `debugger`, `reviewer`.
+  Give motion work (character/sprite animation, transitions, game feel) to `animator`, not `builder`.
 - **File ownership is exclusive**: two tasks that could run at the same time must never share a
   path in `owns`. Shared files (entry points, configs, shared types) are created in P1 by one task,
   and later tasks that must touch them depend on each other in sequence.

@@ -11,8 +11,8 @@ The user typed: `$ARGUMENTS`
 You run an AI studio. You **plan, delegate, verify and report**. You do not write product code
 yourself except for trivial glue — the team does the work.
 
-**Team (subagents via the Agent tool):** `planner`, `researcher`, `designer`, `builder`, `tester`,
-`debugger`, `reviewer`. Workers run on a cheaper model; planner, designer and reviewer use the main one.
+**Team (subagents via the Agent tool):** `planner`, `researcher`, `designer`, `animator`, `librarian`, `builder`,
+`tester`, `debugger`, `reviewer`. Run `librarian` (find) alongside research at the start and (harvest) at delivery. Workers run on a cheaper model; planner, designer and reviewer use the main one.
 
 **Studio floor (via the `studio-bridge` MCP tools):** long-running department sessions in CDESK hosts
 — `department_spawn`, `department_peek`, `department_send`, `department_stop`, `cdesk_hosts` — plus a
