@@ -1,6 +1,14 @@
 # Changelog
 
 ## Unreleased
+- **Redirect now works for real** (found in live tests): agents rightly ignore instructions that arrive
+  inside a blocked tool call, so a redirect now *holds* the worker (every call blocked) and the Director
+  delivers the new instructions over a trusted channel — SendMessage to a subagent (it resumes with its
+  context) or typed input to a department — then releases it. New bridge tools `worker_inbox`, `worker_ack`;
+  new worker state `redirected`.
+- Studio agents know `STUDIO CONTROL` messages come from the user via the studio's own hook.
+- A held or stopped worker can always deliver its final report.
+- Hook messages are written as UTF-8 (no garbled characters on Windows).
 
 ## 0.3.0 — 2026-12-14
 - **See and steer every worker.** Claude Code hooks record what each worker (Director, department

@@ -96,20 +96,45 @@ class Tracking(Base):
 
 
 class Control(Base):
-    def test_redirect_is_delivered_once(self):
+    def test_redirect_holds_until_director_delivers_and_acks(self):
         self.launch()
         rt.order("a1", "redirect", "Use double-jump instead")
-        code, err = self.edit()
-        self.assertEqual(code, 2)
-        self.assertIn("Use double-jump instead", err)
+        for _ in range(2):  # every call is held, not just the first
+            code, err = self.edit()
+            self.assertEqual(code, 2)
+            self.assertIn("STUDIO CONTROL: HOLD", err)
+            self.assertNotIn("double-jump", err)  # instructions never travel through the tool result
+        self.assertEqual(rt.get_worker("a1")["state"], "redirected")
+        self.assertEqual(self.hook("PreToolUse", agent_id="a1", agent_type="builder",
+                                   tool_name="SubagentHandback", tool_input={})[0], 0)  # can still report
+        self.hook("SubagentStop", agent_id="a1", agent_type="builder", last_assistant_message="awaiting")
+        self.assertEqual(rt.get_worker("a1")["state"], "redirected")
+        inbox = sb.worker_inbox()
+        self.assertIn("Use double-jump instead", inbox)
+        self.assertIn("SendMessage(to='a1'", inbox)
+        # A pending launch of the same type must not be stolen when a1 is resumed.
+        self.hook("PreToolUse", tool_name="Agent", tool_input={"subagent_type": "builder",
+                  "description": "other task", "prompt": "p"})
+        self.hook("SubagentStart", agent_id="a1", agent_type="builder")
+        self.assertEqual(rt.get_worker("a1")["task"], "Build the jump mechanic")
+        self.assertIn("released a1 (1 redirect", sb.worker_ack("a1"))
         self.assertEqual(self.edit()[0], 0)
+        self.assertEqual(rt.get_worker("a1")["state"], "running")
+        self.assertEqual(sb.worker_inbox(), "No redirects waiting.")
+
+    def test_department_redirect_is_delivered_by_typing(self):
+        env = {"STUDIO_DEPT": "art", "STUDIO_PROJECT": "space-game"}
+        self.hook("PreToolUse", env=env, tool_name="Bash", tool_input={"command": "ls"})
+        rt.order("dept:art", "redirect", "Make it darker")
+        self.assertEqual(self.hook("PreToolUse", env=env, tool_name="Bash", tool_input={"command": "ls"})[0], 2)
+        self.assertIn("department_send(host=", sb.worker_inbox())
 
     def test_stop_by_type_blocks_and_ends_as_stopped(self):
         self.launch()
         rt.order("type:builder", "stop")
         code, err = self.edit()
         self.assertEqual(code, 2)
-        self.assertIn("STOPPED", err)
+        self.assertIn("STUDIO CONTROL: STOP", err)
         self.assertEqual(rt.get_worker("a1")["state"], "stopping")
         self.hook("SubagentStop", agent_id="a1", agent_type="builder", last_assistant_message="STATUS: stopped")
         self.assertEqual(rt.get_worker("a1")["state"], "stopped")

@@ -20,7 +20,7 @@ One file per worker, rewritten atomically (temp file + replace) by that worker's
 | `project` | project slug if known, else null |
 | `task` | short task description (from the Agent call's `description`) |
 | `prompt` | first 3000 chars of the instructions it was given |
-| `state` | `running` · `paused` · `stopping` · `done` · `stopped` |
+| `state` | `running` · `redirected` (held, waiting for new instructions) · `paused` · `stopping` · `done` · `stopped` |
 | `started`, `last_ts` | timestamps |
 | `last_action` | e.g. `Edit C:\…\src\game.js`, `Bash npm test` |
 | `calls` | number of tool calls so far |
@@ -48,8 +48,13 @@ Append-only; anyone may append one line (never rewrite the file):
   - `resume` — undoes `pause` for matching workers.
   - `stop` — the next tool call is blocked; the worker is told to stop and report. Applies only to workers
     that existed when the order was given.
-  - `redirect` — the next tool call is blocked once and the worker receives `message` as new instructions.
-    Same "existing workers only" rule. Requires a non-empty `message`.
+  - `redirect` — the worker is **held**: every tool call is blocked with `STUDIO CONTROL: HOLD` and its
+    state becomes `redirected`. The new instructions (`message`, non-empty) are *not* put in the tool result
+    — models correctly ignore instructions found there. The orchestrator delivers them through a trusted
+    channel (SendMessage to a subagent, typed input to a department) and then appends an `ack`. Same
+    "existing workers only" rule.
+  - `ack` — internal, written by the orchestrator: `target` = worker id, `message` = the redirect's `seq`.
+    Marks that redirect delivered and releases the hold.
 - Orders take effect at the worker's **next tool call**. A worker thinking without tools finishes that
   thought first.
 

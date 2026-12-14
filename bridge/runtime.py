@@ -25,6 +25,7 @@ WORKERS = RUNTIME / "workers"
 PENDING = RUNTIME / "pending"
 CONTROL = RUNTIME / "control.jsonl"
 ACTIONS = ("pause", "resume", "stop", "redirect")
+INTERNAL = ("ack",)  # the Director confirms it delivered a redirect (message = its seq)
 SAFE = re.compile(r"[^A-Za-z0-9_.:-]")
 TARGET = re.compile(r"^(all|director|[A-Za-z0-9_.-]{1,80}|(type|dept|project):[a-z0-9-]{1,63})$")
 PROJECT_IN_PATH = re.compile(r"projects[\\/]+([a-z0-9][a-z0-9-]{0,62})(?:[\\/]|$)")
@@ -95,7 +96,7 @@ def workers(include_finished: bool = True, max_age_h: float = 24) -> list[dict]:
                 continue
             if include_finished or w.get("state") not in ("done", "stopped"):
                 out.append(w)
-    order = {"running": 0, "paused": 1, "stopping": 2, "done": 3, "stopped": 4}
+    order = {"running": 0, "redirected": 1, "paused": 2, "stopping": 3, "done": 4, "stopped": 5}
     return sorted(out, key=lambda w: (order.get(w.get("state"), 9), -w.get("started", 0)))
 
 
@@ -125,7 +126,7 @@ def project_of(*values) -> str | None:
 # ------------------------------------------------------------------ orders
 def order(target: str, action: str, message: str = "", by: str = "user") -> dict:
     target = (target or "").strip()
-    if action not in ACTIONS:
+    if action not in ACTIONS + INTERNAL:
         raise ValueError(f"action must be one of {', '.join(ACTIONS)}")
     if not TARGET.match(target):
         raise ValueError("target must be a worker id, all, director, type:<agent>, dept:<name> or project:<slug>")
@@ -171,8 +172,10 @@ def standing(worker: dict) -> tuple[str, list[dict]]:
     already existed when the order was given.
     """
     mode, redirects = "run", []
-    seen = set(worker.get("seen", []))
-    for entry in orders():
+    all_orders = orders()
+    seen = set(worker.get("seen", [])) | {e.get("message") for e in all_orders
+                                          if e.get("action") == "ack" and e.get("target") == worker.get("id")}
+    for entry in all_orders:
         if not matches(worker, entry.get("target", "")):
             continue
         action, older = entry.get("action"), worker.get("started", 0) <= entry.get("ts", 0)
@@ -220,3 +223,13 @@ def summarize(tool: str, data: dict) -> str:
             value = " ".join(str(data[key]).split())
             return f"{tool} {value[:160]}"
     return tool
+
+
+def inbox() -> list[dict]:
+    """Redirects that are holding a worker until the Director delivers them."""
+    out = []
+    for w in workers():
+        _, pending = standing(w)
+        if pending:
+            out.append({"worker": w, "orders": pending})
+    return out

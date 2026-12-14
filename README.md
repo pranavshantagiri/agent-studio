@@ -110,7 +110,7 @@ You can give orders to one worker, a type, a department, a project or everyone:
 | **pause** | Held right there. Uses no tokens until you resume. |
 | **resume** | Carries on. |
 | **stop** | Told to stop and report what's done and what's left. |
-| **redirect** "…" | Gets your new instructions and re-plans. |
+| **redirect** "…" | Held immediately; the Director hands it your new instructions and it carries on with them. |
 
 Where to do it:
 - **CDESK**: press **F9** (Studio screen). Keys: `p` pause, `r` resume, `s` stop, `e` redirect,

@@ -22,11 +22,13 @@ import time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import runtime as rt  # noqa: E402
 
+EXEMPT = {"SubagentHandback"}  # the tool a subagent uses to deliver its final report
 PAUSE_LIMIT = 55 * 60  # stay under the hook timeout (3600 s)
-STOP_MSG = ("STOPPED by the user from the studio control panel. Do not call any more tools. "
+STOP_MSG = ("STUDIO CONTROL: STOP. The user stopped you from the studio control panel. Do not call any more tools. "
             "Reply now with STATUS: stopped, what you finished, and what is left undone.")
-REDIRECT_MSG = ("NEW INSTRUCTIONS FROM THE USER (studio control panel) — this tool call was not run:\n"
-                "{message}\n\nRe-plan with these instructions and continue.")
+HOLD_MSG = ("STUDIO CONTROL: HOLD. The user is changing your task from the studio control panel, so tool "
+            "calls are blocked for now. Make no more tool calls. Reply now with STATUS: awaiting new "
+            "instructions, what you finished, and what is left. Your lead will send you the new instructions.")
 
 
 def identify(data: dict) -> dict:
@@ -55,14 +57,15 @@ def load(who: dict, data: dict) -> dict:
 
 
 def block(message: str) -> None:
-    sys.stderr.write(message)
+    sys.stderr.buffer.write(message.encode("utf-8"))  # not the console code page
+    sys.stderr.flush()
     sys.exit(2)
 
 
 def on_start(data: dict) -> None:
     who = identify(data)
     worker = load(who, data)
-    pending = rt.claim_pending(who["type"])
+    pending = None if worker.get("task") else rt.claim_pending(who["type"])  # resumed: keep its task
     if pending:
         worker["task"] = pending["description"]
         worker["prompt"] = pending["prompt"]
@@ -76,6 +79,9 @@ def on_pre_tool(data: dict) -> None:
     who = identify(data)
     worker = load(who, data)
     tool, args = data.get("tool_name", "?"), data.get("tool_input") or {}
+    if tool in EXEMPT:  # a held or stopped worker must still be able to report back
+        rt.log_event(worker["id"], "tool", tool)
+        return
 
     mode, redirects = rt.standing(worker)
     if mode == "pause":
@@ -87,7 +93,7 @@ def on_pre_tool(data: dict) -> None:
             time.sleep(1.5)
             mode, redirects = rt.standing(worker)
         if mode == "pause":
-            block("PAUSED by the user for a long time. Stop here and reply with STATUS: paused "
+            block("STUDIO CONTROL: PAUSED by the user for a long time. Stop here and reply with STATUS: paused "
                   "and a summary of your progress.")
         worker["state"] = "running"
         rt.log_event(worker["id"], "resumed", "")
@@ -97,12 +103,14 @@ def on_pre_tool(data: dict) -> None:
         rt.log_event(worker["id"], "stop", "stopped by the user")
         block(STOP_MSG)
     if redirects:
-        worker["seen"] = list(worker.get("seen", [])) + [r["seq"] for r in redirects]
-        text = "\n".join(r["message"] for r in redirects)
-        worker["task"] = (worker.get("task") or "") + " → redirected"
+        # Held (every call blocked) until the Director delivers the new instructions through a channel
+        # the worker trusts (SendMessage / typed input) and acks them. Models rightly ignore
+        # instructions that arrive inside tool results, so the hook only enforces the hold.
+        if worker.get("state") != "redirected":
+            rt.log_event(worker["id"], "redirect", "\n".join(r["message"] for r in redirects))
+        worker["state"] = "redirected"
         rt.save_worker(worker)
-        rt.log_event(worker["id"], "redirect", text)
-        block(REDIRECT_MSG.format(message=text))
+        block(HOLD_MSG)
 
     if tool in ("Agent", "Task"):
         rt.add_pending(args.get("subagent_type") or "general-purpose",
@@ -118,7 +126,8 @@ def on_pre_tool(data: dict) -> None:
 def on_stop(data: dict) -> None:
     who = identify(data)
     worker = load(who, data)
-    worker["state"] = "stopped" if worker.get("state") == "stopping" else "done"
+    state = worker.get("state")
+    worker["state"] = {"stopping": "stopped", "redirected": "redirected"}.get(state, "done")
     worker["result"] = str(data.get("last_assistant_message") or "")[:1500]
     worker["last_ts"] = rt.now()
     rt.save_worker(worker)
