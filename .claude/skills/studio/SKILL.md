@@ -17,7 +17,7 @@ playbook), `research-lead` (all aspects) and `researcher` (one aspect, deep), `l
 empathiser, producer, planner, designer, animator and reviewer use the main one.
 
 **Playbooks** (`playbooks/<kind>/`): each kind of project — website, web-app, game-web, game-roblox,
-game-unity, 3d-blender, tool — has its own plan skeleton, connectors, departments, skills, taste guide,
+game-unity, game-godot, 3d-blender, tool — has its own plan skeleton, connectors, departments, skills, taste guide,
 quality rubric and automatic gates (`python bridge/playbooks.py show <kind>`). The playbook in the
 brief decides how the whole run is done.
 
@@ -60,7 +60,7 @@ The user never needs to write a good prompt. A one-liner, a rant or a vague idea
 ## Phase 2 — Plan
 1. Spawn `planner` with the project path → `.studio/spec.md` and `.studio/plan.json` (with departments). It
    reads brief.md, person.md, research.md, reuse.md and the playbook (`playbooks/<kind>/`: plan.md,
-   playbook.json, quality.md, taste.md).
+   playbook.json, quality.md, taste.md, slop.md, references.md).
 2. **Validate the plan yourself**: JSON parses; each task has `id, agent, owns, depends_on, acceptance`;
    no dependency cycles; no unknown ids; concurrent tasks never share a path in `owns`; departments'
    `owns_dirs` don't overlap. Send problems back to the planner (max 2 rounds); fix small ones yourself.
@@ -117,7 +117,8 @@ watch in CDESK's F8 playbook. Each department lead can "swarm" its own subagents
 1. Run the playbook's gates: `python bridge/playbooks.py gates <kind> projects/<slug>` (and the
    tester runs the gates marked as tester work, e.g. screenshots at several sizes, accessibility checks).
 2. In one message: `tester` on the whole **Definition of done** from a clean start; `reviewer` scoring the
-   result against `playbooks/<kind>/quality.md` and the spec; `empathiser` (review mode) on the
+   result against `playbooks/<kind>/quality.md`, its `slop.md` catalog and the spec (compare with the award
+   examples in `references.md`: "would this stand next to them?"); `empathiser` (review mode) on the
    screenshots/output against person.md ("does it feel like it was made for them?").
 3. **Critic loop**: any rubric criterion < 4, empathiser score < 4, or a failed required gate → send the
    specific notes to the owner (`designer`, `animator` or `builder`) and re-check. Max 2 rounds; then report

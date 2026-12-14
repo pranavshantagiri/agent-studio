@@ -1,0 +1,24 @@
+{
+  "kind": "game-godot",
+  "title": "Godot game",
+  "description": "2D or 3D game in Godot 4: physics, terrain, VFX, AI navigation, built and tested headless.",
+  "match_words": ["godot", "gdscript", "tscn", "godot game", "3d game", "open world", "voxel", "terrain", "fps", "third person"],
+  "environment": "game-godot",
+  "departments": [
+    {"name": "gameplay", "agent": "builder", "owns_dirs": ["scripts/gameplay/", "scenes/player/", "scenes/enemies/"], "focus": "player controller, combat, rules"},
+    {"name": "world", "agent": "builder", "owns_dirs": ["scenes/world/", "terrain/"], "focus": "levels, terrain, streaming"},
+    {"name": "vfx", "agent": "animator", "owns_dirs": ["vfx/", "animations/"], "focus": "particles, hit effects, animation, game feel"},
+    {"name": "ai-navigation", "agent": "builder", "owns_dirs": ["scripts/ai/"], "focus": "navmesh, enemy behaviour, crowds"},
+    {"name": "ui", "agent": "designer", "owns_dirs": ["ui/"], "focus": "HUD and menus"},
+    {"name": "qa", "agent": "tester", "owns_dirs": ["tests/"], "focus": "headless tests, play-through scripts, perf"}
+  ],
+  "agents": ["designer", "animator"],
+  "skills": ["design", "animation", "library"],
+  "gates": [
+    {"name": "import", "command": "godot --headless --path {project} --import", "when": "phase", "required": true, "needs": "godot"},
+    {"name": "tests", "command": "godot --headless --path {project} --script res://tests/run_tests.gd", "when": "phase", "required": true, "needs": "godot"},
+    {"name": "play-through", "command": null, "when": "final", "required": true, "how": "Tester runs the game, plays the first minute, captures screenshots and frame times (Engine.get_frames_per_second / Performance monitors) into .studio/evidence/."}
+  ],
+  "rubric": "quality.md",
+  "stack": "stack.md"
+}

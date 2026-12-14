@@ -1,0 +1,18 @@
+{
+  "name": "game-godot",
+  "title": "Godot game",
+  "description": "Godot 4 projects. The agent edits .gd/.tscn files directly and runs Godot headless for tests and exports; no MCP server is required.",
+  "mcpServers": {},
+  "requires": [
+    {
+      "what": "godot",
+      "check": "command",
+      "value": "godot",
+      "why": "Run the project headless (--headless --script / --export-release) for tests and builds",
+      "install_hint": "Download Godot 4.4+ from https://godotengine.org/download and put the executable on PATH as 'godot'."
+    }
+  ],
+  "plugins": [],
+  "recommended_departments": ["gameplay", "world", "vfx", "ai-navigation", "ui", "qa"],
+  "notes": "Libraries are listed in playbooks/game-godot/stack.md. Adding a GDExtension (Terrain3D, Voxel Tools, Effekseer) means downloading third-party binaries: the Director must ask the user first. Godot docs: https://docs.godotengine.org/en/stable/"
+}

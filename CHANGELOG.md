@@ -1,6 +1,9 @@
 # Changelog
 
 ## Unreleased
+- **Godot playbook** (`playbooks/game-godot/`, `environments/game-godot/`) with a vetted stack: Jolt physics
+  (built in, experimental), Terrain3D, Voxel Tools, Effekseer (unverified), NavigationServer/Recast. Addons are
+  added only with the user's OK.
 - **Any prompt becomes a real brief**: new `empathiser` (who wants it, who it's for → `person.md`) and
   `producer` (one-liner or rant → full brief with kind, scope, acceptance criteria, assumptions, ≤ 3 questions).
 - **Research wide then deep**: new `research-lead` surveys every aspect and lists deep-dive questions for
