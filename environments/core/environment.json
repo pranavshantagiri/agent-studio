@@ -1,0 +1,14 @@
+{
+  "name": "core",
+  "title": "Core",
+  "description": "Studio bridge only. No extra MCP servers.",
+  "mcpServers": {},
+  "requires": [],
+  "plugins": [],
+  "recommended_departments": [
+    "planning",
+    "build",
+    "qa"
+  ],
+  "notes": "Baseline for any project; studio-bridge is always added by materialize()."
+}

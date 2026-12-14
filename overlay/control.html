@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Studio control (streamer)</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="studio-token" content="__TOKEN__">
+<style>
+:root{--bg:#0b0f1a;--card:#131a2b;--edge:#243152;--ink:#e8f1ff;--dim:#8fa3c4;--cy:#4df2ff;--mg:#ff5ecb;--lime:#b6ff5e;--amber:#ffc24d;--red:#ff6674;
+--mono:"Cascadia Mono",ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px "Segoe UI",system-ui,sans-serif;padding:20px;max-width:1100px;margin:auto}
+h1{font-size:22px;margin:0 0 4px}h2{font:600 13px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--cy);margin:26px 0 10px}
+.sub{color:var(--dim);font:13px var(--mono)}
+.card{background:var(--card);border:1px solid var(--edge);border-radius:12px;padding:12px 14px;margin:8px 0}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.grow{flex:1;min-width:160px}
+button{background:#1c2744;color:var(--ink);border:1px solid var(--edge);border-radius:8px;padding:6px 12px;font:600 13px var(--mono);cursor:pointer}
+button:hover{border-color:var(--cy)}button.warn{border-color:var(--amber);color:var(--amber)}button.bad{border-color:var(--red);color:var(--red)}button.go{border-color:var(--lime);color:var(--lime)}
+input,select{background:#0d1424;color:var(--ink);border:1px solid var(--edge);border-radius:8px;padding:7px 10px;font:14px var(--mono)}
+input.grow{width:100%}
+.w b{font-family:var(--mono)}.st{font:600 12px var(--mono);padding:2px 8px;border-radius:99px;background:#1c2744;color:var(--cy)}
+.st.paused{color:var(--amber)}.st.redirected{color:var(--mg)}.st.stopping{color:var(--red)}
+.act{color:var(--lime);font:13px var(--mono);margin:4px 0;overflow-wrap:anywhere}
+#msg{position:sticky;top:0;background:var(--bg);padding:6px 0;font:600 13px var(--mono);min-height:28px}
+#msg.err{color:var(--red)}#msg.ok{color:var(--lime)}
+.bar{height:10px;border-radius:99px;background:#0d1424;overflow:hidden;margin:3px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--cy),var(--mg))}
+</style></head><body>
+<h1>Studio control</h1>
+<div class="sub">Local only. Keep this tab off stream. Nothing from chat reaches an agent unless you click it here.</div>
+<div id="msg"></div>
+<h2>Workers</h2>
+<div class="row"><button class="warn" id="pauseall">Pause all</button><button class="go" id="resumeall">Resume all</button><span class="sub" id="projline"></span></div>
+<div id="workers"></div>
+<h2>Audience poll</h2>
+<div class="card" id="creator">
+ <div class="row"><input class="grow" id="q" maxlength="200" placeholder="Question, e.g. What should the boss be?"></div>
+ <div id="optrows"></div>
+ <div class="row" style="margin-top:8px"><button id="addopt">+ option</button><button class="go" id="openpoll">Open poll</button><button class="warn" id="closepoll">Close poll</button></div>
+</div>
+<div id="pollstate"></div>
+<script>
+"use strict";
+var TOKEN=document.querySelector('meta[name="studio-token"]').content;
+function $(id){return document.getElementById(id)}
+function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function say(text,ok){var m=$("msg");m.textContent=text;m.className=ok?"ok":"err";}
+function post(url,body){
+  return fetch(url,{method:"POST",headers:{"Content-Type":"application/json","X-Studio-Token":TOKEN},body:JSON.stringify(body)})
+   .then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||r.status);return j})})
+   .then(function(j){refresh();return j}).catch(function(e){say(e.message,false);throw e});
+}
+function order(target,action,message,label){
+  post("/api/order",{target:target,action:action,message:message||""}).then(function(){say(label+" sent to "+target,true)},function(){});
+}
+$("pauseall").onclick=function(){order("all","pause","","pause")};
+$("resumeall").onclick=function(){order("all","resume","","resume")};
+var cards={},targets=[];
+function button(text,cls,fn){var b=el("button",cls,text);b.onclick=fn;return b}
+function renderWorkers(list){
+  var box=$("workers"),seen={};
+  list.forEach(function(w){
+    seen[w.id]=1;var c=cards[w.id];
+    if(!c){
+      c={root:el("div","card w"),title:el("div"),act:el("div","act"),input:el("input","grow")};
+      c.input.placeholder="New instructions (redirect)";c.input.maxLength=1000;
+      var r1=el("div","row"),r2=el("div","row");
+      r1.append(button("Pause","warn",function(){order(w.id,"pause","","pause")}),
+        button("Resume","go",function(){order(w.id,"resume","","resume")}),
+        button("Stop","bad",function(){order(w.id,"stop","","stop")}));
+      r2.append(c.input,button("Redirect","",function(){
+        if(!c.input.value.trim()){say("write the new instructions first",false);return}
+        order(w.id,"redirect",c.input.value,"redirect");c.input.value=""}));
+      c.root.append(c.title,c.act,r1,r2);cards[w.id]=c;box.append(c.root);
+    }
+    c.title.textContent="";
+    c.title.append(el("b",null,w.type||w.kind||"worker"),document.createTextNode(" "+(w.dept?"· "+w.dept+" ":"")+"· "+(w.task||"")+" "),
+      el("span","st "+(w.state||""),w.state||""));
+    c.act.textContent="› "+(w.last_action||"");
+  });
+  Object.keys(cards).forEach(function(id){if(!seen[id]){cards[id].root.remove();delete cards[id]}});
+  targets=list.map(function(w){return w.id});
+}
+// poll creator
+var optrows=[];
+function addOpt(){
+  if(optrows.length>=5)return;
+  var i=el("input","grow");i.maxLength=80;i.placeholder="Option "+(optrows.length+1);
+  var r=el("div","row");r.style.marginTop="6px";r.append(i);$("optrows").append(r);optrows.push(i);
+}
+addOpt();addOpt();$("addopt").onclick=addOpt;
+$("openpoll").onclick=function(){
+  var opts=optrows.map(function(i){return i.value.trim()}).filter(Boolean);
+  post("/api/poll",{action:"open",question:$("q").value,options:opts}).then(function(){say("poll open",true)},function(){});
+};
+$("closepoll").onclick=function(){post("/api/poll",{action:"close"}).then(function(){say("poll closed",true)},function(){})};
+var applyTarget=null,lastClosedId=null;
+function bars(poll,box){
+  var total=0;poll.options.forEach(function(_,i){total+=poll.votes[i]||0});
+  poll.options.forEach(function(o,i){
+    var v=poll.votes[i]||0,pct=total?Math.round(100*v/total):0;
+    var line=el("div",null,(i+1)+". "+o+"  —  "+v+" ("+pct+"%)");var b=el("div","bar"),f=el("i");f.style.width=pct+"%";b.append(f);box.append(line,b)});
+  return total;
+}
+var lastKey="";
+function renderPoll(p){
+  var key=JSON.stringify(p)+"|"+targets.join(",");
+  if(key===lastKey)return;lastKey=key;
+  var box=$("pollstate"),keep=applyTarget?applyTarget.value:"";box.textContent="";
+  if(p.active){var c=el("div","card");c.append(el("b",null,"LIVE: "+p.active.question));bars(p.active,c);
+    c.append(el("div","sub",p.active.voters+" voters · source "+p.active.source));box.append(c)}
+  var last=p.last_closed;
+  if(last){
+    var c2=el("div","card");c2.append(el("b",null,"Result: "+last.question));bars(last,c2);
+    if(last.winner==null)c2.append(el("div","sub","Nobody voted."));
+    else{
+      c2.append(el("div",null,"Winner: "+last.options[last.winner]));
+      applyTarget=el("select");
+      ["all","director"].concat(targets).forEach(function(t){var o=el("option",null,t);o.value=t;applyTarget.append(o)});
+      if(keep)applyTarget.value=keep;
+      var row=el("div","row");row.style.marginTop="8px";
+      row.append(button("Apply winner as redirect to →","go",function(){
+        post("/api/poll",{action:"apply",poll_id:last.id,target:applyTarget.value}).then(function(){say("redirect sent to "+applyTarget.value,true)},function(){})}),
+        applyTarget,
+        button("Post winner to team chat","",function(){
+          post("/api/poll",{action:"post",poll_id:last.id}).then(function(){say("posted to team chat",true)},function(){})}));
+      c2.append(row,el("div","sub",(last.applied?"applied ✓  ":"")+(last.posted?"posted ✓":"")));
+    }
+    box.append(c2);
+  }
+}
+function refresh(){
+  fetch("/api/state",{cache:"no-store"}).then(function(r){return r.json()}).then(function(s){
+    $("projline").textContent="project: "+(s.project||"none");
+    renderWorkers(s.workers||[]);renderPoll(s.poll||{});
+  }).catch(function(){});
+}
+refresh();setInterval(refresh,2000);
+</script></body></html>

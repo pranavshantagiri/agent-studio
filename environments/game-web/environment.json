@@ -1,0 +1,31 @@
+{
+  "name": "game-web",
+  "title": "Web game (Phaser / Three.js)",
+  "description": "Browser games: Playwright MCP to launch the game, read console errors and screenshot.",
+  "mcpServers": {
+    "playwright": {
+      "command": "npx",
+      "args": [
+        "@playwright/mcp@latest"
+      ]
+    }
+  },
+  "requires": [
+    {
+      "what": "npx",
+      "check": "command",
+      "value": "npx",
+      "why": "launches npm-based MCP servers",
+      "install_hint": "Install Node.js 20+ from https://nodejs.org (includes npx)."
+    }
+  ],
+  "plugins": [],
+  "recommended_departments": [
+    "gameplay",
+    "engine",
+    "art-audio",
+    "ui",
+    "qa"
+  ],
+  "notes": "Source: https://github.com/microsoft/playwright-mcp . Serve the game with a static server (e.g. npx vite) and have QA navigate to http://localhost:<port>; read console for errors and screenshot canvas. WebGL may need headed mode."
+}

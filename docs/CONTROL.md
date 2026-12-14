@@ -59,3 +59,52 @@ Append-only; anyone may append one line (never rewrite the file):
   thought first.
 
 A worker's effective state = fold over matching orders in file order (see `runtime.standing`).
+
+---
+
+# v2 additions
+
+## Spend — `.runtime/usage/<worker id>.json`  (written by `bridge/usage.py`, called from the hook)
+Measured from Claude Code transcripts (every assistant message carries `message.usage` and `message.model`;
+lines of one message share `message.id` — count each id once). Transcript of a worker:
+- Director / department lead: the hook input's `transcript_path`.
+- Subagent: `<dirname(transcript_path)>/<session_id>/subagents/agent-<agent_id>.jsonl`.
+```json
+{"worker": "a1b2", "transcript": "...jsonl", "offset": 18234, "seen_ids": 42,
+ "models": {"claude-sonnet-5-5": {"input": 120, "output": 3400, "cache_write_5m": 0, "cache_write_1h": 15000,
+                                  "cache_read": 90000, "messages": 12, "usd": 0.081}},
+ "usd": 0.081, "tokens": 108520, "updated": 1765700000.0}
+```
+`usd` is an **estimate at API list prices** (`prices` in `studio.config.json`); on a subscription nothing is
+billed per token. Always label it "≈ API-equivalent".
+
+`.runtime/usage-summary.json` (rewritten by `usage.summarize()`): `{"total_usd", "total_tokens",
+"by_worker": {id: usd}, "by_project": {slug: usd}, "by_dept": {name: usd}, "updated"}`.
+
+## Budgets (`studio.config.json` → `budgets`)
+```json
+"budgets": {"run_usd": 25, "project_usd": 15, "department_usd": 5, "worker_usd": 3,
+            "warn_at": 0.8, "on_limit": "pause"}
+```
+Any limit may be null (= none). At `warn_at` × limit a `budget-warning` event is logged and posted to the
+team channel. At the limit the hook appends a `pause` order (`by: "budget"`) for the matching target
+(`all`, `project:<slug>`, `dept:<name>` or the worker id) — the user resumes it deliberately.
+Budget events go to `.runtime/budget.jsonl`: `{"ts", "scope", "target", "usd", "limit", "level": "warn"|"limit"}`.
+
+## Receipts — proof that things ran
+The hook's PostToolUse step records, for shell tools (`Bash`, `PowerShell`), a `result` event in the
+worker's activity: `{"ts", "event": "result", "text": "<command>", "exit": <int|null>, "out": "<last 400 chars>"}`
+and keeps the last 10 in the worker file as `receipts: [{ts, cmd, exit, out}]`.
+Verified tasks get `projects/<slug>/.studio/evidence/<task id>.md` (written by the Director from the
+tester's EVIDENCE lines: command, result, and screenshot paths). The board shows `✓` only for tasks
+with evidence, `◐` for "done but unverified".
+
+## Streamer polls — `.runtime/polls.json`
+```json
+{"active": {"id": "p1", "question": "What should the boss be?", "options": ["Dragon", "Robot", "Giant crab"],
+            "votes": {"0": 12, "1": 30, "2": 7}, "voters": 49, "opened": 1765700000.0, "source": "twitch:channel"},
+ "history": [{"id": "p0", "question": "...", "options": [...], "votes": {...}, "winner": 1,
+              "closed": 1765690000.0, "applied": true}]}
+```
+Viewer text never reaches agents: only vote counts for options the streamer wrote. A winner becomes an
+order or channel message only when the streamer clicks Apply.

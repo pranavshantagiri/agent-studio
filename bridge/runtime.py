@@ -164,6 +164,10 @@ def matches(worker: dict, target: str) -> bool:
         (kind == "project" and value == worker.get("project")))
 
 
+def is_director(worker: dict) -> bool:
+    return worker.get("id") == "director" or worker.get("kind") == "director"
+
+
 def standing(worker: dict) -> tuple[str, list[dict]]:
     """Return (mode, undelivered redirects) for a worker.
 
@@ -178,6 +182,8 @@ def standing(worker: dict) -> tuple[str, list[dict]]:
     for entry in all_orders:
         if not matches(worker, entry.get("target", "")):
             continue
+        if entry.get("by") == "budget" and is_director(worker):
+            continue  # budgets never freeze the user's own session; only a direct order can
         action, older = entry.get("action"), worker.get("started", 0) <= entry.get("ts", 0)
         if action == "pause":
             mode = "pause" if mode != "stop" else mode

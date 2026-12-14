@@ -1,0 +1,43 @@
+{
+  "name": "3d-blender",
+  "title": "3D / Blender",
+  "description": "Blender MCP: drive Blender from the agent for modelling and scene setup.",
+  "mcpServers": {
+    "blender": {
+      "command": "uvx",
+      "args": [
+        "mcp-for-blender"
+      ]
+    }
+  },
+  "requires": [
+    {
+      "what": "uvx",
+      "check": "command",
+      "value": "uvx",
+      "why": "launches Python MCP servers",
+      "install_hint": "Install uv: powershell -c \"irm https://astral.sh/uv/install.ps1 | iex\" (official installer, not pip)."
+    },
+    {
+      "what": "Blender add-on socket",
+      "check": "port",
+      "value": "9876",
+      "why": "The add-on must be running inside Blender",
+      "install_hint": "In Blender enable 'Interface: MCP for Blender' and click Connect/Start in the sidebar (N panel > BlenderMCP)."
+    }
+  ],
+  "plugins": [
+    {
+      "name": "Blender add-on addon.py",
+      "why": "Opens the socket the MCP server talks to (Blender 3.0+)",
+      "install_hint": "Run `uvx mcp-for-blender install-addon` or Edit > Preferences > Add-ons > Install... addon.py, then enable it."
+    }
+  ],
+  "recommended_departments": [
+    "modelling",
+    "materials",
+    "export",
+    "qa"
+  ],
+  "notes": "Source: https://github.com/ahujasid/blender-mcp (package renamed blender-mcp -> mcp-for-blender; old name still works). Default socket localhost:9876 (BLENDER_PORT). Needs Python 3.10+, uv. Blender must be open with the add-on connected."
+}

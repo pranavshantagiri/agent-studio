@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import sys
 import time
 
@@ -132,9 +133,60 @@ def on_stop(data: dict) -> None:
     worker["last_ts"] = rt.now()
     rt.save_worker(worker)
     rt.log_event(worker["id"], worker["state"], worker["result"][:300])
+    track_spend(data, worker, force=True)
 
 
-HANDLERS = {"SubagentStart": on_start, "PreToolUse": on_pre_tool, "SubagentStop": on_stop}
+SHELLS = ("Bash", "PowerShell")
+EXIT_LINE = re.compile(r"^Exit code (-?\d+)")
+
+
+def receipt(data: dict, exit_code, output: str) -> None:
+    """Proof that a shell command ran: command, exit code, tail of output."""
+    who = identify(data)
+    worker = load(who, data)
+    cmd = " ".join(str((data.get("tool_input") or {}).get("command", "")).split())[:300]
+    out = (output or "").strip()[-400:]
+    entry = {"ts": rt.now(), "cmd": cmd, "exit": exit_code, "out": out}
+    worker["receipts"] = (list(worker.get("receipts", [])) + [entry])[-10:]
+    worker["last_ts"] = rt.now()
+    rt.save_worker(worker)
+    rt._append(rt.WORKERS / f"{rt.safe_id(worker['id'])}.jsonl",
+               {"ts": entry["ts"], "event": "result", "text": cmd, "exit": exit_code, "out": out})
+    track_spend(data, worker)
+
+
+def on_post_tool(data: dict) -> None:
+    if data.get("tool_name") not in SHELLS:
+        return
+    resp = data.get("tool_response")
+    if isinstance(resp, dict):
+        out = (resp.get("stdout") or "") + ("\n" + resp["stderr"] if resp.get("stderr") else "")
+        code = None if resp.get("interrupted") else 0
+    else:
+        out, code = str(resp or ""), 0
+    receipt(data, code, out)
+
+
+def on_post_fail(data: dict) -> None:
+    if data.get("tool_name") not in SHELLS:
+        return
+    error = str(data.get("error") or "")
+    match = EXIT_LINE.match(error)
+    code = None if data.get("is_interrupt") else (int(match[1]) if match else None)
+    receipt(data, code, error.split("\n", 1)[1] if match and "\n" in error else error)
+
+
+def track_spend(data: dict, worker: dict, force: bool = False) -> None:
+    """Measure spend from the transcript and enforce budgets (bridge/usage.py, if present)."""
+    try:
+        import usage
+    except ImportError:
+        return
+    usage.track(data, worker, force=force)
+
+
+HANDLERS = {"SubagentStart": on_start, "PreToolUse": on_pre_tool, "PostToolUse": on_post_tool, "PostToolUseFailure": on_post_fail,
+            "SubagentStop": on_stop}
 
 
 def main() -> None:

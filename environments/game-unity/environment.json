@@ -1,0 +1,43 @@
+{
+  "name": "game-unity",
+  "title": "Unity game",
+  "description": "MCP for Unity (CoplayDev) lets the agent drive the Unity Editor over HTTP.",
+  "mcpServers": {
+    "unityMCP": {
+      "type": "http",
+      "url": "http://localhost:8080/mcp",
+      "disabled": true
+    }
+  },
+  "requires": [
+    {
+      "what": "uv",
+      "check": "command",
+      "value": "uv",
+      "why": "MCP for Unity's Python server needs uv + Python 3.10+",
+      "install_hint": "Install uv with the official installer: https://docs.astral.sh/uv/"
+    },
+    {
+      "what": "MCP for Unity HTTP server",
+      "check": "port",
+      "value": "8080",
+      "why": "Unity must be running with the server started",
+      "install_hint": "In Unity: Window > MCP for Unity > Start Server."
+    }
+  ],
+  "plugins": [
+    {
+      "name": "MCP for Unity (com.coplaydev.unity-mcp)",
+      "why": "Unity-side bridge package",
+      "install_hint": "Package Manager > Add from git URL: https://github.com/CoplayDev/unity-mcp.git?path=/MCPForUnity#main ; then Window > MCP for Unity."
+    }
+  ],
+  "recommended_departments": [
+    "gameplay",
+    "level-design",
+    "art-audio",
+    "ui",
+    "qa"
+  ],
+  "notes": "Package/steps verified from https://github.com/CoplayDev/unity-mcp (Unity 2021.3 LTS - 6.x, Python 3.10+, uv). The HTTP URL http://localhost:8080/mcp and Start Server step come from secondary sources (docs: https://coplaydev.github.io/unity-mcp/), so the server is shipped disabled: after starting the server in Unity, set disabled=false (or run `claude mcp add --transport http UnityMCP http://localhost:8080/mcp`). Do not run a Unity build and the editor on the same project concurrently."
+}

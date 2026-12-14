@@ -1,0 +1,30 @@
+{
+  "name": "web-app",
+  "title": "Web app",
+  "description": "Web apps and sites, with browser automation so testers can drive the UI.",
+  "mcpServers": {
+    "playwright": {
+      "command": "npx",
+      "args": [
+        "@playwright/mcp@latest"
+      ]
+    }
+  },
+  "requires": [
+    {
+      "what": "npx",
+      "check": "command",
+      "value": "npx",
+      "why": "launches npm-based MCP servers",
+      "install_hint": "Install Node.js 20+ from https://nodejs.org (includes npx)."
+    }
+  ],
+  "plugins": [],
+  "recommended_departments": [
+    "frontend",
+    "backend",
+    "design",
+    "qa"
+  ],
+  "notes": "Playwright MCP (Node 20+). Source: https://github.com/microsoft/playwright-mcp . Add --headless to args for headless runs. First run may download browsers via Playwright; that is done by the server, not by this studio."
+}

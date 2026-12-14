@@ -329,7 +329,8 @@ def department_env(department: str, slug: str) -> dict:
     return env
 
 
-def department_spawn(slug: str, department: str, orders: str, model: str | None = None) -> str:
+def department_spawn(slug: str, department: str, orders: str, model: str | None = None,
+                     environment: str | None = None) -> str:
     path = project_dir(slug)
     if not DEPT.match(department or ""):
         raise BridgeError("department must be lowercase letters, digits or dashes, e.g. 'gameplay'")
@@ -354,15 +355,22 @@ def department_spawn(slug: str, department: str, orders: str, model: str | None 
     orders_dir = path / ".studio" / "departments"
     orders_dir.mkdir(exist_ok=True)
     (orders_dir / f"{department}.md").write_text(orders, encoding="utf-8")
-    mcp_file = path / ".studio" / "mcp.json"
-    write_json(mcp_file, {"mcpServers": {"studio-bridge": {
-        "command": sys.executable, "args": [str(Path(__file__).resolve())]}}})
+    mcp_file = path / ".studio" / f"mcp-{department}.json"
+    import envs  # connector presets: environments/<name>/environment.json
+    try:
+        envs.materialize(environment or "core", mcp_file)
+    except Exception as exc:
+        raise BridgeError(f"Environment {environment!r} could not be loaded: {exc}. "
+                          f"Available: {', '.join(envs.list_envs())}") from exc
     hook = f'"{sys.executable}" "{Path(__file__).resolve().parent / "hook.py"}"'
     hooks_file = path / ".studio" / "hooks.json"
     write_json(hooks_file, {"hooks": {
         "SubagentStart": [{"hooks": [{"type": "command", "command": hook, "timeout": 30}]}],
         "PreToolUse": [{"matcher": "*", "hooks": [{"type": "command", "command": hook, "timeout": 3600}]}],
-        "SubagentStop": [{"hooks": [{"type": "command", "command": hook, "timeout": 30}]}]}})
+        "SubagentStop": [{"hooks": [{"type": "command", "command": hook, "timeout": 30}]}],
+        "PostToolUse": [{"matcher": "Bash|PowerShell", "hooks": [{"type": "command", "command": hook, "timeout": 30}]}],
+        "PostToolUseFailure": [{"matcher": "Bash|PowerShell",
+                                "hooks": [{"type": "command", "command": hook, "timeout": 30}]}]}})
     model = model or cfg["department_model"]
     role = ROLE.format(Dept=department.title(), dept=department, project=path.name, slug=slug)
     command = [claude, "--model", model, "--mcp-config", str(mcp_file), "--settings", str(hooks_file),
@@ -370,7 +378,8 @@ def department_spawn(slug: str, department: str, orders: str, model: str | None 
                f"Start your {department} orders: read .studio/departments/{department}.md and begin."]
     host = cdeskd("start", *command, cwd=path, timeout=30, env=department_env(department, slug)).decode().strip()
     host = host_id(host)
-    depts[department] = {"host": host, "model": model, "state": "running", "started": now()}
+    depts[department] = {"host": host, "model": model, "environment": environment or "core",
+                         "state": "running", "started": now()}
     write_json(depts_file, depts)
     channel_post(slug, "director", f"{department} department started on host #{host}.", "all")
     return (f"{department} is on the floor as host #{host} ({model}). The user can watch it in CDESK "
@@ -493,8 +502,10 @@ TOOLS = {
     "cdesk_hosts": (cdesk_hosts, "List CDESK persistent terminal hosts, tagging studio departments.", schema({}, [])),
     "department_spawn": (department_spawn, "Start a department lead as a persistent Claude Code session in a "
                          "CDESK host, working in the project folder. `orders` = its standing orders (markdown: "
-                         "goal, owned paths, tasks, acceptance). Capped by max_departments.",
-                         schema({"slug": S, "department": S, "orders": S, "model": S},
+                         "goal, owned paths, tasks, acceptance). `environment` = connector preset from environments/ "
+                         "(core, web-app, game-web, game-roblox, game-unity, 3d-blender, research-docs; "
+                         "default core). Capped by max_departments.",
+                         schema({"slug": S, "department": S, "orders": S, "model": S, "environment": S},
                                 ["slug", "department", "orders"])),
     "department_peek": (department_peek, "Show the last lines of a department's terminal screen and whether it "
                         "is waiting for the user's approval.", schema({"host": S, "lines": I}, ["host"])),

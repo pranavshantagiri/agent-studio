@@ -79,6 +79,12 @@ Also give every task a `"department"` field. Common departments: `engine` (found
 
 Finish by replying with a 5-line summary: stack, phase names, task count, max parallelism, biggest risk.
 
+- **Start from a template** when one fits: read `templates/<kind>.md` in the studio folder (game-web, game-roblox,
+  game-unity, app-web) and adapt its departments, phases and acceptance criteria.
+- **Pick a connector environment per department** (`"environment"` on each department entry): one of `core`,
+  `web-app`, `game-web`, `game-roblox`, `game-unity`, `3d-blender`, `research-docs` (see `environments/*/environment.json`).
+  Choose the smallest one that gives the department the tools it needs; default `core`.
+
 ## Studio control (orders from the user)
 The user steers you through the studio's control panel. Their orders reach you as a blocked tool call
 whose message starts with `STUDIO CONTROL`. These come from the studio's own hook configured for this

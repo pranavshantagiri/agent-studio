@@ -163,6 +163,31 @@ class Control(Base):
         self.assertGreater(time.time() - started, 2.5)
         self.assertEqual(rt.get_worker("a1")["state"], "running")
 
+    def test_budget_pause_never_freezes_the_director(self):
+        self.launch()
+        rt.order("all", "pause", by="budget")
+        director = self.hook("PreToolUse", tool_name="Read", tool_use_id="d1", tool_input={"file_path": "x"})
+        self.assertEqual(director[0], 0, "the Director must keep working under a budget pause")
+        worker, _ = rt.standing(rt.get_worker("a1"))
+        self.assertEqual(worker, "pause", "subagents are still held by the budget")
+        rt.order("director", "pause")  # a direct order from the user still applies
+        self.assertEqual(rt.standing(rt.get_worker("director") or {"id": "director"})[0], "pause")
+
+    def test_shell_receipts(self):
+        self.launch()
+        self.hook("PostToolUse", agent_id="a1", agent_type="builder", tool_name="Bash", tool_use_id="r1",
+                  tool_input={"command": "npm test"}, tool_response={"stdout": "12 passing", "stderr": "",
+                                                                     "interrupted": False})
+        self.hook("PostToolUseFailure", agent_id="a1", agent_type="builder", tool_name="Bash", tool_use_id="r2",
+                  tool_input={"command": "npm run lint"}, error="Exit code 2\n3 problems")
+        self.hook("PostToolUse", agent_id="a1", agent_type="builder", tool_name="Read", tool_use_id="r3",
+                  tool_input={"file_path": "x"}, tool_response={})
+        receipts = rt.get_worker("a1")["receipts"]
+        self.assertEqual([(r["cmd"], r["exit"]) for r in receipts], [("npm test", 0), ("npm run lint", 2)])
+        self.assertEqual(receipts[1]["out"], "3 problems")
+        events = [e for e in rt.activity("a1") if e.get("event") == "result"]
+        self.assertEqual(len(events), 2)
+
     def test_order_validation(self):
         with self.assertRaises(ValueError):
             rt.order("a1", "explode")

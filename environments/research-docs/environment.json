@@ -1,0 +1,14 @@
+{
+  "name": "research-docs",
+  "title": "Research / docs",
+  "description": "Research and writing; relies on built-in WebSearch/WebFetch, no extra servers.",
+  "mcpServers": {},
+  "requires": [],
+  "plugins": [],
+  "recommended_departments": [
+    "research",
+    "writing",
+    "review"
+  ],
+  "notes": "No third-party MCP verified as necessary: Claude Code already has WebSearch and WebFetch. Add a fetch/search MCP here only after verifying its package from an official repo."
+}

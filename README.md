@@ -30,6 +30,20 @@ cd $HOME\Desktop\agent-studio
 
 Each idea is built in `projects/<slug>/`, its own git repo with a commit per phase.
 
+## What makes it different
+- **Windows-native**: runs on PowerShell + CDESK terminals. `python bridge/doctor.py` checks your setup;
+  `install.ps1 -Env game-web` prepares a connector set.
+- **Steer, not just watch**: pause, resume, stop or redirect any worker (`studioctl`, CDESK F9, overlay).
+- **Cost control**: live spend per worker/department/project (`python bridge/usage.py`), budgets that pause
+  workers automatically (`budgets` in `studio.config.json`). Spend is an API-list-price estimate.
+- **Receipts**: every command a worker runs is logged with its exit code; tasks count as verified only with
+  evidence.
+- **Streamer mode**: `python overlay/server.py [--twitch CHANNEL]` → add `http://127.0.0.1:7777/` as an OBS
+  Browser Source; steer from `/control`. Chat can vote on options you write; nothing reaches agents
+  until you click Apply. See `overlay/README.md`.
+- **Environments**: `environments/<name>/` connector presets (Playwright, Roblox Studio, Unity, Blender…),
+  chosen per department by the planner. `python bridge/envs.py list`.
+
 ## The pipeline
 
 ```

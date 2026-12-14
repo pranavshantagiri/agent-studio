@@ -2,5 +2,21 @@
   "cdeskd": "C:\\Users\\Pranav\\Documents\\ChatGPT\\CDESK\\target\\debug\\cdeskd.exe",
   "claude": "claude.exe",
   "max_departments": 4,
-  "department_model": "sonnet"
+  "department_model": "sonnet",
+  "budgets": {
+    "run_usd": 25,
+    "project_usd": 15,
+    "department_usd": 5,
+    "worker_usd": 3,
+    "warn_at": 0.8,
+    "on_limit": "pause"
+  },
+  "prices_note": "USD per million tokens, Anthropic API list prices cached 2026-11-03. Estimates only: on a Claude subscription nothing is billed per token.",
+  "prices": {
+    "claude-opus-5-5":   {"input": 4.0,  "output": 20.0, "cache_write_5m": 5.0,   "cache_write_1h": 8.0,  "cache_read": 0.20, "fast_multiplier": 2.0},
+    "claude-sonnet-5-5": {"input": 2.0,  "output": 10.0, "cache_write_5m": 2.5,   "cache_write_1h": 4.0,  "cache_read": 0.10},
+    "claude-haiku-5-5":  {"input": 0.10, "output": 0.50, "cache_write_5m": 0.125, "cache_write_1h": 0.20, "cache_read": 0.01},
+    "claude-fable-5-2":  {"input": 8.0,  "output": 40.0, "cache_write_5m": 10.0,  "cache_write_1h": 16.0, "cache_read": 0.20, "fast_multiplier": 2.0},
+    "default":           {"input": 4.0,  "output": 20.0, "cache_write_5m": 5.0,   "cache_write_1h": 8.0,  "cache_read": 0.20}
+  }
 }

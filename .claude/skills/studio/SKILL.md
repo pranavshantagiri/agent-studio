@@ -132,6 +132,20 @@ from CDESK (Studio screen) or `python bridge/studioctl.py`. You use the bridge t
 - A worker that returns `STATUS: stopped` was stopped by the user: don't relaunch it unless they ask.
 Check `workers_list` after every wave and whenever the user asks what's going on.
 
+## Spend, receipts and environments
+- **Spend** is measured from transcripts automatically (`bridge/usage.py`; numbers are an API-equivalent
+  estimate). Budgets in `studio.config.json` pause workers, departments or the project at their limit; they never
+  pause you. When a worker reports "STATUS: paused" by budget, tell the user in one line with the amount and
+  ask whether to raise the budget or resume — never resume a budget pause yourself.
+- **Receipts**: every shell command a worker runs is recorded with its exit code. Before marking a task done,
+  write `projects/<slug>/.studio/evidence/<task id>.md` from the tester's EVIDENCE lines (commands, exit codes,
+  screenshot paths). No evidence → not verified.
+- **Environments**: pass each department's `environment` from plan.json to `department_spawn`. If a
+  department needs an app (Roblox Studio, Unity, Blender) first run `python bridge/envs.py check <env>`
+  and tell the user what is missing instead of spawning blind.
+- **Streamer mode**: if the user streams, `python overlay/server.py` serves an OBS overlay and a control page
+  (polls are applied only by the streamer).
+
 ## Hard rules
 - **Parallelism**: independent agents go in the *same* message; ≤ 4 subagents at once; ≤ `max_departments`
   floor sessions. More agents = more cost and can freeze the PC.

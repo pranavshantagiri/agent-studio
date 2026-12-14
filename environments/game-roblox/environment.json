@@ -1,0 +1,37 @@
+{
+  "name": "game-roblox",
+  "title": "Roblox game",
+  "description": "Roblox Studio's built-in MCP server (stdio) for scripting and inspecting a place.",
+  "mcpServers": {
+    "roblox-studio": {
+      "command": "cmd.exe",
+      "args": [
+        "/c",
+        "%LOCALAPPDATA%\\Roblox\\mcp.bat"
+      ]
+    }
+  },
+  "requires": [
+    {
+      "what": "Roblox Studio MCP launcher",
+      "check": "path",
+      "value": "%LOCALAPPDATA%\\Roblox\\mcp.bat",
+      "why": "launcher for the built-in Studio MCP server",
+      "install_hint": "Install/update Roblox Studio, then Assistant > ... > Manage MCP Servers > Enable Studio as MCP server."
+    }
+  ],
+  "plugins": [
+    {
+      "name": "Studio built-in MCP server (Assistant setting)",
+      "why": "Must be enabled in Studio for the launcher to work",
+      "install_hint": "Assistant > ... > Manage MCP Servers > Enable Studio as MCP server; open a place in Studio."
+    }
+  ],
+  "recommended_departments": [
+    "scripting",
+    "level-design",
+    "ui",
+    "qa"
+  ],
+  "notes": "Official: https://create.roblox.com/docs/studio/mcp (command cmd.exe /c %LOCALAPPDATA%\\Roblox\\mcp.bat on Windows; stdio, no port; %LOCALAPPDATA% is expanded by materialize()). Studio must be running with a place open. The older github.com/Roblox/studio-rust-mcp-server (rbx-studio-mcp.exe --stdio) is archived and superseded by the built-in server; not configured. Use Rojo-style files for source of truth where possible; tools such as execute_luau need a datamodel_type (Edit/Client/Server)."
+}

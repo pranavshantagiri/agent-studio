@@ -1,6 +1,18 @@
 # Changelog
 
 ## Unreleased
+- **Cost control**: `bridge/usage.py` measures every worker's tokens from Claude Code transcripts and
+  prices them (API-equivalent estimate, prices in `studio.config.json`). Budgets per worker, department,
+  project and run warn at 80 % and pause at the limit. A budget never pauses the Director (found live:
+  it froze the session for an hour).
+- **Receipts**: the hook records every shell command's exit code and output tail (PostToolUse /
+  PostToolUseFailure); verified tasks need evidence files.
+- **Streamer mode**: `overlay/` — OBS overlay (3 layouts), a local control page, and Twitch `!vote` polls
+  that only the streamer can apply.
+- **Environments**: connector presets in `environments/` (core, web-app, game-web, game-roblox, game-unity,
+  3d-blender, research-docs); `department_spawn(environment=...)`; `python bridge/envs.py check <env>`.
+- **Windows setup**: `bridge/doctor.py` health check and `install.ps1`.
+- **Templates** for game-web, Roblox, Unity and web apps that the planner starts from.
 - **Redirect now works for real** (found in live tests): agents rightly ignore instructions that arrive
   inside a blocked tool call, so a redirect now *holds* the worker (every call blocked) and the Director
   delivers the new instructions over a trusted channel — SendMessage to a subagent (it resumes with its
