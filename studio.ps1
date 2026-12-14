@@ -15,8 +15,28 @@ param(
     [string]$Swarm,
     [string]$Resume,
     [switch]$Status,
-    [switch]$Watch
+    [switch]$Watch,
+    [string]$Repo,
+    [ValidateSet("run","pair","add","next","status","resume","skip")]
+    [string]$Action,
+    [ValidateSet("claude","codex")]
+    [string]$Provider,
+    [switch]$Review,
+    [switch]$SherpaRelay
 )
+
+if ($Repo) {
+    if (!$Action) { $Action = if ($Idea) { "run" } else { "status" } }
+    $options = @($Action)
+    if ($Idea) { $options += $Idea }
+    $options += @("--repo", $Repo)
+    if ($Provider) { $options += @("--provider", $Provider) }
+    if ($Review) { $options += "--review" }
+    if ($SherpaRelay) { $options += "--sherpa-relay" }
+    python "$PSScriptRoot\bridge\external.py" @options
+    exit $LASTEXITCODE
+}
+if ($Action -or $Provider -or $Review -or $SherpaRelay) { throw "Specify -Repo for external tasks" }
 
 Set-Location -Path $PSScriptRoot
 

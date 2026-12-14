@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Added an external Git checkout queue with Claude and Codex, automatic transfer on usage exhaustion, paired reviews and CDESK F9 controls. Existing Studio projects keep their original workflow.
 - **Cost control**: `bridge/usage.py` measures every worker's tokens from Claude Code transcripts and
   prices them (API-equivalent estimate, prices in `studio.config.json`). Budgets per worker, department,
   project and run warn at 80 % and pause at the limit. A budget never pauses the Director (found live:

@@ -121,7 +121,8 @@ class Doctor(unittest.TestCase):
         self.assertEqual(res[0]["status"], "fail")
 
     def test_api_key_hidden(self):
-        with mock.patch.dict(os.environ, {"ANTHROPIC_API_KEY": "sk-secret"}):
+        # Clearing and restoring os.environ drops empty Git config values on Windows.
+        with mock.patch.object(os, "environ", {**os.environ, "ANTHROPIC_API_KEY": "sk-secret"}):
             r = doctor.check_api_key()
         self.assertEqual(r["status"], "warn")
         self.assertNotIn("sk-secret", json.dumps(r))

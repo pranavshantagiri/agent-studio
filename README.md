@@ -6,6 +6,19 @@ parallel, tests, fixes, reviews, and hands you the finished project. For big bui
 [CDESK](https://github.com/pranavshantagiri/CDESK), the way xQc runs separate sessions for cars, the
 island, graphics and gameplay.
 
+## Claude and Codex on an existing checkout
+
+From Agent Studio, point the launcher at a trusted Git project with an initial commit.
+The pair command runs a writer and then a read-only review. It leaves edits local.
+
+```powershell
+.\studio.ps1 -Repo C:\work\example -Action pair -Provider claude "Add a regression test for empty input"
+.\studio.ps1 -Repo C:\work\example -Action status
+```
+
+Open CDESK and press **F9** to monitor or steer these workers.
+See [existing projects](docs/EXTERNAL.md) for resuming, queueing and usage limits.
+
 ## Use it
 
 In the Claude desktop app (Code tab), open this folder and type:
