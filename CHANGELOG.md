@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+## 0.3.0 — 2026-12-14
+- **See and steer every worker.** Claude Code hooks record what each worker (Director, department
+  leads and every subagent) is doing: task, instructions, current action, call count, activity log.
+- Orders from you: **pause** (held at the next tool call, no tokens used), **resume**, **stop**, and
+  **redirect** with new instructions. Target one worker, a type, a department, a project or all.
+- `studioctl` CLI (`watch`, `ps`, `log`, `pause`, `resume`, `stop`, `say`) and `.\studio.ps1 -Watch`.
+- Bridge tools `workers_list`, `worker_activity`, `worker_control`; protocol in `docs/CONTROL.md`
+  (shared with the CDESK Studio screen).
+- Departments start with a clean terminal-like environment and the tracking hooks.
+- Director treats messages sent mid-run as changes to the run, not a reason to drop it.
+
 ## 0.2.0 — 2026-12-14
 - **studio-bridge** MCP server (zero dependencies) linking the studio to CDESK: project board,
   shared team channel, and department sessions running as persistent Claude Code hosts in `cdeskd`

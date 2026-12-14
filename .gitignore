@@ -7,3 +7,6 @@ __pycache__/
 .venv/
 *.tmp
 .claude/settings.local.json
+
+# Live worker state (hooks)
+.runtime/

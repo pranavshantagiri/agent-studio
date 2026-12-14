@@ -24,7 +24,10 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 
-VERSION = "0.1.0"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import runtime as rt  # noqa: E402
+
+VERSION = "0.3.0"
 ROOT = Path(__file__).resolve().parent.parent
 PROJECTS = ROOT / "projects"
 CONFIG_FILE = ROOT / "studio.config.json"
@@ -164,13 +167,15 @@ def channel_read(slug: str, since: int = 0, limit: int = 50, for_: str | None = 
 
 
 # ---------------------------------------------------------------- cdesk tools
-def cdeskd(*args: str, data: bytes | None = None, cwd: Path | None = None, timeout: int = 20) -> bytes:
+def cdeskd(*args: str, data: bytes | None = None, cwd: Path | None = None, timeout: int = 20,
+           env: dict | None = None) -> bytes:
     exe = Path(config()["cdeskd"])
     if not exe.exists():
         raise BridgeError(f"cdeskd not found at {exe}. Build it in CDESK with "
                           "`cargo build --locked -p cdesk-daemon` or set cdeskd in studio.config.json.")
-    result = subprocess.run([str(exe), *args], input=data, capture_output=True, cwd=cwd,
-                            timeout=timeout, stdin=None if data is not None else subprocess.DEVNULL)
+    options = {"input": data} if data is not None else {"stdin": subprocess.DEVNULL}
+    result = subprocess.run([str(exe), *args], capture_output=True, cwd=cwd, timeout=timeout,
+                            env=env, **options)
     if result.returncode:
         raise BridgeError(result.stderr.decode("utf-8", "replace").strip() or f"cdeskd {args[0]} failed")
     return result.stdout
@@ -304,6 +309,21 @@ Rules:
 - No accounts, purchases, paid APIs, publishing or work outside the project folder."""
 
 
+def department_env(department: str, slug: str) -> dict:
+    """The environment of a normal terminal plus the studio tags.
+
+    When the studio runs inside a host app (e.g. the Claude desktop app), that app injects
+    variables (ANTHROPIC_BASE_URL, CLAUDE_CODE_*, CLAUDECODE…) meant only for its own child.
+    A department must behave like `claude` started from a terminal, so drop them.
+    """
+    env = {k: v for k, v in os.environ.items()
+           if not (k.startswith(("CLAUDE_CODE_", "CLAUDE_AGENT_SDK", "MCP_")) or
+                   k in ("CLAUDECODE", "ANTHROPIC_BASE_URL", "CLAUDE_PID", "CLAUDE_EFFORT",
+                         "CLAUDE_PREVIEW_CLASSIFIER_FLOOR"))}
+    env.update(STUDIO_DEPT=department, STUDIO_PROJECT=slug)
+    return env
+
+
 def department_spawn(slug: str, department: str, orders: str, model: str | None = None) -> str:
     path = project_dir(slug)
     if not DEPT.match(department or ""):
@@ -332,12 +352,18 @@ def department_spawn(slug: str, department: str, orders: str, model: str | None 
     mcp_file = path / ".studio" / "mcp.json"
     write_json(mcp_file, {"mcpServers": {"studio-bridge": {
         "command": sys.executable, "args": [str(Path(__file__).resolve())]}}})
+    hook = f'"{sys.executable}" "{Path(__file__).resolve().parent / "hook.py"}"'
+    hooks_file = path / ".studio" / "hooks.json"
+    write_json(hooks_file, {"hooks": {
+        "SubagentStart": [{"hooks": [{"type": "command", "command": hook, "timeout": 30}]}],
+        "PreToolUse": [{"matcher": "*", "hooks": [{"type": "command", "command": hook, "timeout": 3600}]}],
+        "SubagentStop": [{"hooks": [{"type": "command", "command": hook, "timeout": 30}]}]}})
     model = model or cfg["department_model"]
     role = ROLE.format(Dept=department.title(), dept=department, project=path.name, slug=slug)
-    command = [claude, "--model", model, "--mcp-config", str(mcp_file),
+    command = [claude, "--model", model, "--mcp-config", str(mcp_file), "--settings", str(hooks_file),
                "--append-system-prompt", role,
                f"Start your {department} orders: read .studio/departments/{department}.md and begin."]
-    host = cdeskd("start", *command, cwd=path, timeout=30).decode().strip()
+    host = cdeskd("start", *command, cwd=path, timeout=30, env=department_env(department, slug)).decode().strip()
     host = host_id(host)
     depts[department] = {"host": host, "model": model, "state": "running", "started": now()}
     write_json(depts_file, depts)
@@ -360,6 +386,49 @@ def department_stop(host) -> str:
         if changed:
             write_json(file, depts)
     return f"host #{host} stopped"
+
+
+# ---------------------------------------------------------------- worker control
+GLYPH = {"running": "●", "paused": "‖", "stopping": "■", "stopped": "■", "done": "✓"}
+
+
+def ago(ts: float) -> str:
+    secs = max(0, int(rt.now() - ts))
+    return f"{secs}s" if secs < 90 else f"{secs // 60}m" if secs < 5400 else f"{secs // 3600}h"
+
+
+def workers_list(project: str | None = None, active_only: bool = False) -> str:
+    rows = []
+    for w in rt.workers(include_finished=not active_only):
+        if project and w.get("project") != project:
+            continue
+        where = " · ".join(x for x in (w.get("dept") and f"dept {w['dept']}", w.get("project")) if x)
+        rows.append(f"{GLYPH.get(w.get('state'), '?')} {w['id']}  [{w.get('type')}] {w.get('state')}"
+                    f"{' · ' + where if where else ''} · {w.get('calls', 0)} calls · {ago(w.get('last_ts', 0))} ago\n"
+                    f"    task: {w.get('task') or '-'}\n    now:  {w.get('last_action') or '-'}")
+    return "\n".join(rows) or "No workers in the last 24 h."
+
+
+def worker_activity(worker: str, limit: int = 30) -> str:
+    w = rt.get_worker(worker)
+    if not w:
+        raise BridgeError(f"No worker {worker!r}. Use workers_list.")
+    lines = [f"{w['id']} [{w.get('type')}] {w.get('state')} · task: {w.get('task') or '-'}"]
+    for e in rt.activity(worker, int(limit)):
+        lines.append(f"  {rt.iso(e['ts'])[11:19]} {e['event']:<8} {e.get('text', '')}")
+    if w.get("result"):
+        lines.append(f"result: {w['result'][:800]}")
+    return "\n".join(lines)
+
+
+def worker_control(target: str, action: str, message: str = "", by: str = "director") -> str:
+    try:
+        entry = rt.order(target, action, message, by)
+    except ValueError as error:
+        raise BridgeError(str(error))
+    affected = [w["id"] for w in rt.workers(include_finished=False) if rt.matches(w, target)]
+    return (f"{action} → {target} (order {entry['seq']}). Takes effect at the next tool call of: "
+            f"{', '.join(affected) or 'no active worker yet (pause also holds future ones)'}.")
 
 
 # ---------------------------------------------------------------- MCP plumbing
@@ -391,6 +460,16 @@ TOOLS = {
                         schema({"host": S, "text": S, "enter": B}, ["host", "text"])),
     "department_stop": (department_stop, "Stop a department's session (frees cost and CPU).",
                         schema({"host": S}, ["host"])),
+    "workers_list": (workers_list, "Every worker (Director, departments, subagents) in the last 24 h: state, "
+                     "task, current action, call count. Filter by project or active_only.",
+                     schema({"project": S, "active_only": B}, [])),
+    "worker_activity": (worker_activity, "Recent activity log of one worker (by id from workers_list).",
+                        schema({"worker": S, "limit": I}, ["worker"])),
+    "worker_control": (worker_control, "Steer workers: action pause | resume | stop | redirect (redirect "
+                       "needs `message` = new instructions). target = worker id, all, type:<agent>, "
+                       "dept:<name> or project:<slug>. Takes effect at the target's next tool call.",
+                       schema({"target": S, "action": {"type": "string", "enum": list(rt.ACTIONS)},
+                               "message": S}, ["target", "action"])),
 }
 RENAMES = {"from": "sender", "for": "for_"}
 

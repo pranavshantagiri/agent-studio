@@ -10,6 +10,7 @@ is built, tested and delivered.
   CDESK (`C:\Users\Pranav\Documents\ChatGPT\CDESK`): team channel, task board, and department sessions
   in CDESK persistent hosts. Settings in `studio.config.json`.
 - Every idea gets its own folder and git repo: `projects/<slug>/`. Its memory lives in `projects/<slug>/.studio/`.
+- Worker tracking and control: `bridge/hook.py` + `bridge/runtime.py` (hooks in `.claude/settings.json`), CLI `bridge/studioctl.py`, protocol `docs/CONTROL.md`.
 - Subagents cannot start other subagents. The Director (or a department lead on the floor) spawns them.
 
 ## Director ground rules

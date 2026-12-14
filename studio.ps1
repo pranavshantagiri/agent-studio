@@ -6,6 +6,7 @@
 #   .\studio.ps1 -Swarm "add sound effects to every button"
 #   .\studio.ps1 -Resume pomodoro-timer
 #   .\studio.ps1 -Status
+#   .\studio.ps1 -Watch                                # live view of every worker
 param(
     [Parameter(Position = 0)][string]$Idea,
     [switch]$Auto,
@@ -13,11 +14,13 @@ param(
     [switch]$Lite,
     [string]$Swarm,
     [string]$Resume,
-    [switch]$Status
+    [switch]$Status,
+    [switch]$Watch
 )
 
 Set-Location -Path $PSScriptRoot
 
+if ($Watch)      { python bridge\studioctl.py watch; exit }
 if ($Status)     { $cmd = "/studio status" }
 elseif ($Resume) { $cmd = "/studio resume $Resume" }
 elseif ($Swarm)  { $cmd = "/swarm $Swarm" }

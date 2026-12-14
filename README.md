@@ -96,6 +96,32 @@ and limits live in `studio.config.json`:
   "max_departments": 4, "department_model": "sonnet" }
 ```
 
+## See and steer every worker
+
+Every worker is tracked automatically by Claude Code hooks (`bridge/hook.py`, registered in
+`.claude/settings.json`). That covers the Director, each department lead, and every subagent
+(builder, tester, …), including subagents that departments swarm. You see each one's task, its
+instructions, what it's doing right now, and its full activity log.
+
+You can give orders to one worker, a type, a department, a project or everyone:
+
+| Order | Effect (at the worker's next tool call) |
+|---|---|
+| **pause** | Held right there. Uses no tokens until you resume. |
+| **resume** | Carries on. |
+| **stop** | Told to stop and report what's done and what's left. |
+| **redirect** "…" | Gets your new instructions and re-plans. |
+
+Where to do it:
+- **CDESK**: press **F9** (Studio screen). Keys: `p` pause, `r` resume, `s` stop, `e` redirect,
+  `P`/`R` pause/resume all, Enter on a department opens its live terminal.
+- **Terminal**: `.\studio.ps1 -Watch` for a live view, or
+  `python bridge\studioctl.py pause type:builder`, `... say dept:art "make it darker"`, `... stop all`.
+- **Just tell the Director** in chat ("pause the tester", "tell gameplay to use WASD"). It uses the
+  same controls (`worker_control`).
+
+Protocol: [docs/CONTROL.md](docs/CONTROL.md). Live state is in `.runtime/` (not committed).
+
 ## Project memory (`projects/<slug>/.studio/`)
 `brief.md` · `research.md` · `spec.md` · `design.md` · `plan.json` · `state.json` · `log.md` ·
 `channel.jsonl` · `departments.json` · `departments/<name>.md` (standing orders)

@@ -108,6 +108,25 @@ spec. Fix every `BLOCKER` via the fix loop, then re-test. Fix `SHOULD` items if 
 
 ---
 
+## When the user speaks mid-run
+A new message from the user during a run is a **change request to the current run**, never a reason to
+drop it. Workers already running keep running unless the message is about them.
+1. Classify it: *question* (answer in one line, keep going) · *tweak* (fold into the plan: edit the task,
+   add one, or re-scope; tell the worker via the control channel below) · *stop/pause* a worker,
+   department or the whole run · *new unrelated idea* (finish or pause the current run first, then start
+   it as its own project — say which).
+2. Log it in `.studio/log.md` and `channel_post` from `user`. Confirm in one line what changed.
+
+## Watching and steering workers
+Every worker's activity (subagents and departments) is recorded by hooks; the user can see and steer it
+from CDESK (Studio screen) or `python bridge/studioctl.py`. You use the bridge tools:
+- `workers_list` — who is working on what, their last action, and state.
+- `worker_control` — `pause`, `resume`, `stop`, or `redirect` (with new instructions) a worker by id,
+  a department, or `all`. The worker gets the order at its very next tool call.
+- When a worker returns after being stopped or redirected, treat its result accordingly (re-plan the
+  task, or relaunch it with the new instructions).
+Check `workers_list` after every wave and whenever the user asks what's going on.
+
 ## Hard rules
 - **Parallelism**: independent agents go in the *same* message; ≤ 4 subagents at once; ≤ `max_departments`
   floor sessions. More agents = more cost and can freeze the PC.
