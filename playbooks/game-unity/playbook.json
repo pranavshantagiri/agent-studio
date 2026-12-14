@@ -1,0 +1,88 @@
+{
+  "kind": "game-unity",
+  "title": "Unity game",
+  "description": "Unity project driven through the Unity MCP.",
+  "match_words": [
+    "unity",
+    "c#",
+    "urp",
+    "unity game",
+    "scriptableobject",
+    "prefab"
+  ],
+  "environment": "game-unity",
+  "departments": [
+    {
+      "name": "gameplay",
+      "agent": "builder",
+      "owns_dirs": [
+        "Assets/Scripts/Gameplay/",
+        "Assets/Prefabs/Gameplay/"
+      ],
+      "focus": "player, enemies, rules"
+    },
+    {
+      "name": "systems",
+      "agent": "builder",
+      "owns_dirs": [
+        "Assets/Scripts/Core/",
+        "Packages/manifest.json",
+        "ProjectSettings/"
+      ],
+      "focus": "input, save, scenes"
+    },
+    {
+      "name": "level-design",
+      "agent": "builder",
+      "owns_dirs": [
+        "Assets/Scenes/",
+        "Assets/Prefabs/Levels/"
+      ],
+      "focus": "one owner per scene"
+    },
+    {
+      "name": "ui",
+      "agent": "designer",
+      "owns_dirs": [
+        "Assets/UI/",
+        "Assets/Scripts/UI/"
+      ],
+      "focus": "HUD and menus"
+    },
+    {
+      "name": "qa",
+      "agent": "tester",
+      "owns_dirs": [
+        "Assets/Tests/"
+      ],
+      "focus": "EditMode and PlayMode tests"
+    }
+  ],
+  "agents": [
+    "designer",
+    "animator"
+  ],
+  "skills": [
+    "design",
+    "animation"
+  ],
+  "gates": [
+    {
+      "name": "compile",
+      "command": null,
+      "when": "phase",
+      "required": true,
+      "needs": "unity",
+      "how": "Project compiles with zero errors in the Unity console."
+    },
+    {
+      "name": "playmode tests",
+      "command": null,
+      "when": "final",
+      "required": true,
+      "needs": "unity",
+      "how": "EditMode and PlayMode tests pass via the Unity MCP."
+    }
+  ],
+  "rubric": "quality.md"
+}

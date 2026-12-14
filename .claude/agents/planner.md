@@ -67,7 +67,7 @@ Also give every task a `"department"` field. Common departments: `engine` (found
 - Typical shape: **P1 Foundation** (scaffold, config, shared types/interfaces) → **P2 Core features**
   (parallel) → **P3 Integration & polish** → **P4 Verification** (tests, QA). Adapt to the idea; a
   3D scene or a document project gets different phases.
-- `agent` is one of: `researcher`, `designer`, `animator`, `librarian`, `builder`, `tester`, `debugger`, `reviewer`.
+- `agent` is one of: `researcher`, `designer`, `animator`, `builder`, `tester`, `debugger`, `reviewer`.
   Give motion work (character/sprite animation, transitions, game feel) to `animator`, not `builder`.
 - **File ownership is exclusive**: two tasks that could run at the same time must never share a
   path in `owns`. Shared files (entry points, configs, shared types) are created in P1 by one task,
@@ -80,8 +80,9 @@ Also give every task a `"department"` field. Common departments: `engine` (found
 
 Finish by replying with a 5-line summary: stack, phase names, task count, max parallelism, biggest risk.
 
-- **Start from a template** when one fits: read `templates/<kind>.md` in the studio folder (game-web, game-roblox,
-  game-unity, app-web) and adapt its departments, phases and acceptance criteria.
+- **Start from the playbook** named in brief.md (`Kind`): read `playbooks/<kind>/plan.md`, `playbook.json`
+  (departments, skills, gates), `quality.md` and `taste.md` in the studio folder, and adapt them. Put the
+  playbook's quality bar and gates into the Definition of done. Honour person.md and reuse.md.
 - **Pick a connector environment per department** (`"environment"` on each department entry): one of `core`,
   `web-app`, `game-web`, `game-roblox`, `game-unity`, `3d-blender`, `research-docs` (see `environments/*/environment.json`).
   Choose the smallest one that gives the department the tools it needs; default `core`.

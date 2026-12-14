@@ -6,6 +6,12 @@ parallel, tests, fixes, reviews, and hands you the finished project. For big bui
 [CDESK](https://github.com/pranavshantagiri/CDESK), the way xQc runs separate sessions for cars, the
 island, graphics and gameplay.
 
+
+> **Agent Studio vs CDESK.** Agent Studio is the *crew and the method*: agents, skills, playbooks and a small
+> Python bridge that run inside Claude Code. [CDESK](https://github.com/pranavshantagiri/CDESK) is the
+> *building and the monitors*: a Rust terminal workspace that keeps sessions alive and lets you watch and type
+> into them. They talk only through `docs/CONTROL.md`; each works without the other.
+
 ## Claude and Codex on an existing checkout
 
 From Agent Studio, point the launcher at a trusted Git project with an initial commit.
@@ -86,6 +92,9 @@ and CDESK is built. Otherwise everything runs as subagents inside one session.
 | Agent | Model | Role |
 |---|---|---|
 | Director (main session) | your choice | Plans the run, delegates, routes, verifies, reports |
+| **empathiser** | main | Who wants it and who it's for (`person.md`); checks the result feels like theirs |
+| **producer** | main | Turns a one-liner or a rant into a full brief; picks the playbook |
+| **research-lead** | Sonnet | Surveys every aspect, then lists deep-dive questions for researchers |
 | **planner** | main | Spec + phased plan with departments, file ownership, acceptance criteria |
 | **designer** | main | Visual/UX direction and UI files |
 | **reviewer** | main | Final critical review |

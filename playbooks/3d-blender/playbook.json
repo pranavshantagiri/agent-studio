@@ -1,0 +1,75 @@
+{
+  "kind": "3d-blender",
+  "title": "3D / Blender",
+  "description": "3D models, scenes and renders made through the Blender MCP.",
+  "match_words": [
+    "blender",
+    "3d",
+    "model",
+    "render",
+    "mesh",
+    "sculpt",
+    "gltf",
+    "fbx",
+    "low poly",
+    "scene"
+  ],
+  "environment": "3d-blender",
+  "departments": [
+    {
+      "name": "modelling",
+      "agent": "builder",
+      "owns_dirs": [
+        "scripts/",
+        "blend/"
+      ],
+      "focus": "geometry"
+    },
+    {
+      "name": "materials",
+      "agent": "builder",
+      "owns_dirs": [
+        "textures/"
+      ],
+      "focus": "shaders, UVs"
+    },
+    {
+      "name": "export",
+      "agent": "builder",
+      "owns_dirs": [
+        "exports/"
+      ],
+      "focus": "formats, scale"
+    },
+    {
+      "name": "qa",
+      "agent": "tester",
+      "owns_dirs": [
+        ".studio/qa/",
+        "renders/"
+      ],
+      "focus": "reference renders"
+    }
+  ],
+  "agents": [],
+  "skills": [],
+  "gates": [
+    {
+      "name": "reference render",
+      "command": null,
+      "when": "phase",
+      "required": true,
+      "needs": "blender",
+      "how": "Capture a viewport or render and compare against the brief."
+    },
+    {
+      "name": "re-import",
+      "command": null,
+      "when": "final",
+      "required": true,
+      "needs": "blender",
+      "how": "Exported file re-imports with materials and scale intact."
+    }
+  ],
+  "rubric": "quality.md"
+}

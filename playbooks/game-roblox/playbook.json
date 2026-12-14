@@ -1,0 +1,78 @@
+{
+  "kind": "game-roblox",
+  "title": "Roblox game",
+  "description": "Roblox experience built via Roblox Studio MCP or a Rojo file project.",
+  "match_words": [
+    "roblox",
+    "luau",
+    "obby",
+    "tycoon",
+    "rojo",
+    "roblox studio"
+  ],
+  "environment": "game-roblox",
+  "departments": [
+    {
+      "name": "scripting",
+      "agent": "builder",
+      "owns_dirs": [
+        "src/server/",
+        "src/shared/"
+      ],
+      "focus": "server logic, remotes"
+    },
+    {
+      "name": "client",
+      "agent": "builder",
+      "owns_dirs": [
+        "src/client/",
+        "src/StarterGui/"
+      ],
+      "focus": "input, camera, UI"
+    },
+    {
+      "name": "level-design",
+      "agent": "builder",
+      "owns_dirs": [
+        "src/Workspace/",
+        "assets/maps/"
+      ],
+      "focus": "maps, spawns"
+    },
+    {
+      "name": "qa",
+      "agent": "tester",
+      "owns_dirs": [
+        "tests/",
+        ".studio/qa/"
+      ],
+      "focus": "playtests"
+    }
+  ],
+  "agents": [
+    "designer",
+    "animator"
+  ],
+  "skills": [
+    "design",
+    "animation"
+  ],
+  "gates": [
+    {
+      "name": "playtest",
+      "command": null,
+      "when": "phase",
+      "required": true,
+      "needs": "roblox studio",
+      "how": "Studio playtest runs a full round with no output errors."
+    },
+    {
+      "name": "luau lint",
+      "command": "selene src",
+      "when": "final",
+      "required": false,
+      "needs": "selene"
+    }
+  ],
+  "rubric": "quality.md"
+}

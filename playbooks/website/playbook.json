@@ -1,0 +1,121 @@
+{
+  "kind": "website",
+  "title": "Website",
+  "description": "Marketing site, landing page, portfolio or blog that must look designed, not generated.",
+  "match_words": [
+    "site",
+    "website",
+    "landing",
+    "portfolio",
+    "homepage",
+    "page",
+    "blog",
+    "marketing",
+    "brochure",
+    "personal site",
+    "web page",
+    "barber",
+    "restaurant",
+    "agency",
+    "shop page"
+  ],
+  "environment": "web-app",
+  "departments": [
+    {
+      "name": "design",
+      "agent": "designer",
+      "owns_dirs": [
+        "src/styles/",
+        "public/fonts/",
+        ".studio/design.md"
+      ],
+      "focus": "one archetype, type, palette, spacing"
+    },
+    {
+      "name": "build",
+      "agent": "builder",
+      "owns_dirs": [
+        "index.html",
+        "src/"
+      ],
+      "focus": "semantic responsive HTML/CSS"
+    },
+    {
+      "name": "content",
+      "agent": "builder",
+      "owns_dirs": [
+        "src/content/",
+        "public/img/"
+      ],
+      "focus": "real copy, honest images"
+    },
+    {
+      "name": "motion",
+      "agent": "animator",
+      "owns_dirs": [
+        "src/styles/motion.css",
+        "src/scripts/"
+      ],
+      "focus": "restrained, reduced-motion safe"
+    },
+    {
+      "name": "qa",
+      "agent": "tester",
+      "owns_dirs": [
+        "tests/",
+        ".studio/qa/",
+        ".studio/evidence/"
+      ],
+      "focus": "screenshots, axe, links, slop"
+    }
+  ],
+  "agents": [
+    "designer",
+    "animator"
+  ],
+  "skills": [
+    "design",
+    "animation"
+  ],
+  "gates": [
+    {
+      "name": "slop check",
+      "command": "python {studio}/playbooks/website/checks/slop.py {project}",
+      "when": "phase",
+      "required": true
+    },
+    {
+      "name": "screenshots",
+      "command": null,
+      "when": "phase",
+      "required": true,
+      "needs": "playwright",
+      "how": "Tester captures screenshots at 375, 768 and 1440 px via the Playwright MCP into .studio/evidence/ and checks for horizontal scroll."
+    },
+    {
+      "name": "axe",
+      "command": null,
+      "when": "final",
+      "required": true,
+      "needs": "playwright",
+      "how": "Tester runs axe via the Playwright MCP; 0 serious or critical issues."
+    },
+    {
+      "name": "console and links",
+      "command": null,
+      "when": "final",
+      "required": true,
+      "needs": "playwright",
+      "how": "Tester loads every page: zero console errors, zero broken links or images."
+    },
+    {
+      "name": "lighthouse",
+      "command": "npx --no-install lighthouse http://localhost:4173 --quiet --chrome-flags=--headless --only-categories=performance,accessibility --output=json --output-path=.studio/evidence/lighthouse.json",
+      "when": "final",
+      "required": false,
+      "needs": "npx"
+    }
+  ],
+  "rubric": "quality.md",
+  "taste": "taste.md"
+}

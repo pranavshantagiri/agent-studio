@@ -1,0 +1,77 @@
+{
+  "kind": "tool",
+  "title": "Tool / CLI / library",
+  "description": "Command-line tool, script, library or automation.",
+  "match_words": [
+    "cli",
+    "tool",
+    "script",
+    "library",
+    "package",
+    "command line",
+    "parser",
+    "converter",
+    "automation",
+    "bot",
+    "scraper",
+    "utility"
+  ],
+  "environment": "core",
+  "departments": [
+    {
+      "name": "core",
+      "agent": "builder",
+      "owns_dirs": [
+        "src/"
+      ],
+      "focus": "logic"
+    },
+    {
+      "name": "cli",
+      "agent": "builder",
+      "owns_dirs": [
+        "cli.*",
+        "bin/"
+      ],
+      "focus": "arguments, help, exit codes"
+    },
+    {
+      "name": "docs",
+      "agent": "builder",
+      "owns_dirs": [
+        "README.md",
+        "docs/",
+        "examples/"
+      ],
+      "focus": "real usage examples"
+    },
+    {
+      "name": "qa",
+      "agent": "tester",
+      "owns_dirs": [
+        "tests/",
+        ".studio/qa/"
+      ],
+      "focus": "unit and error-path tests"
+    }
+  ],
+  "agents": [],
+  "skills": [],
+  "gates": [
+    {
+      "name": "tests",
+      "command": "python -m unittest discover -s tests",
+      "when": "phase",
+      "required": false,
+      "needs": "python"
+    },
+    {
+      "name": "help runs",
+      "command": null,
+      "when": "final",
+      "required": true,
+      "how": "Run the entry point with --help; exit code 0 and accurate text."
+    }
+  ],
+  "rubric": "quality.md"
+}

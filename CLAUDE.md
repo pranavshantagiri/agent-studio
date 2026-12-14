@@ -5,7 +5,8 @@ This folder is a multi-agent "studio". The user gives an idea; the main session 
 is built, tested and delivered.
 
 - Entry points: `/studio` (`.claude/skills/studio/SKILL.md`) and `/swarm` (`.claude/skills/swarm/SKILL.md`).
-- Team: `.claude/agents/*.md` (planner, researcher, designer, builder, tester, debugger, reviewer).
+- Team: `.claude/agents/*.md` (empathiser, producer, research-lead, researcher, librarian, planner, designer,
+  animator, builder, tester, debugger, reviewer). Playbooks per kind of project: `playbooks/<kind>/`.
 - Bridge: `bridge/studio_bridge.py`, an MCP server (registered in `.mcp.json`) linking the studio to
   CDESK (`C:\Users\Pranav\Documents\ChatGPT\CDESK`): team channel, task board, and department sessions
   in CDESK persistent hosts. Settings in `studio.config.json`.

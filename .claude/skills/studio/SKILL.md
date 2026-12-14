@@ -11,8 +11,15 @@ The user typed: `$ARGUMENTS`
 You run an AI studio. You **plan, delegate, verify and report**. You do not write product code
 yourself except for trivial glue — the team does the work.
 
-**Team (subagents via the Agent tool):** `planner`, `researcher`, `designer`, `animator`, `librarian`, `builder`,
-`tester`, `debugger`, `reviewer`. Run `librarian` (find) alongside research at the start and (harvest) at delivery. Workers run on a cheaper model; planner, designer and reviewer use the main one.
+**Team (subagents via the Agent tool):** `empathiser` (who it's for), `producer` (prompt → brief, picks the
+playbook), `research-lead` (all aspects) and `researcher` (one aspect, deep), `librarian` (reuse), `planner`,
+`designer`, `animator`, `builder`, `tester`, `debugger`, `reviewer`. Workers run on a cheaper model;
+empathiser, producer, planner, designer, animator and reviewer use the main one.
+
+**Playbooks** (`playbooks/<kind>/`): each kind of project — website, web-app, game-web, game-roblox,
+game-unity, 3d-blender, tool — has its own plan skeleton, connectors, departments, skills, taste guide,
+quality rubric and automatic gates (`python bridge/playbooks.py show <kind>`). The playbook in the
+brief decides how the whole run is done.
 
 **Studio floor (via the `studio-bridge` MCP tools):** long-running department sessions in CDESK hosts
 — `department_spawn`, `department_peek`, `department_send`, `department_stop`, `cdesk_hosts` — plus a
@@ -27,23 +34,33 @@ team channel (`channel_post`, `channel_read`) and a board (`studio_board`, `stud
 
 ---
 
-## Phase 0 — Kickoff
+## Phase 0 — Kickoff (any prompt becomes a real brief)
+The user never needs to write a good prompt. A one-liner, a rant or a vague idea are all fine inputs.
 1. Make a short kebab-case slug. Create `projects/<slug>/.studio/`. If it exists, add `-2`, `-3`…
-2. Unless `--auto`: if the idea is genuinely ambiguous, ask **at most 3** sharp questions in one
-   AskUserQuestion call, each with a recommended default. If the idea is clear enough, skip.
-3. Write `.studio/brief.md` (idea verbatim, answers, your assumptions).
+   Write the user's words **verbatim** to `.studio/prompt.md`.
+2. `empathiser` (kickoff mode) → `.studio/person.md`: who is asking, who it's for, what they care about,
+   what would disappoint them. Then `producer` → `.studio/brief.md` (reads prompt.md + person.md, picks the
+   playbook kind, acceptance criteria, assumptions, ≤ 3 questions). Run them in this order (the
+   producer needs person.md).
+3. Unless `--auto`: if the producer listed questions, ask them in **one** AskUserQuestion call, each with its
+   default as the recommended option. Write the answers into brief.md (and drop the assumptions they replace).
 4. Create `.studio/state.json`:
-   `{"slug":"<slug>","status":"planning","phase":"P0","mode":"subagents","done_tasks":[],"failed_tasks":[],"attempts":{},"started":"<ISO>"}`
+   `{"slug":"<slug>","kind":"<playbook>","status":"planning","phase":"P0","mode":"subagents","done_tasks":[],"failed_tasks":[],"attempts":{},"started":"<ISO>"}`
    and `.studio/log.md`. Append one line per event from now on.
 5. `git init` inside `projects/<slug>/` (its own repository) with a `.gitignore` suited to the stack.
-6. Tell the user one line: folder + "planning now".
+6. Tell the user the producer's 5-line summary (what we heard, kind, feel, scope) and "researching now".
+   They can overrule any assumption in one line at any time.
 
-## Phase 1 — Research (optional, parallel)
-Only for unfamiliar libraries, APIs, file formats or tools: 1–3 `researcher` agents **in one message**,
-each with a distinct question, writing to `.studio/research.md`.
+## Phase 1 — Research (wide, then deep; parallel)
+1. In **one message**: `research-lead` (surveys every aspect → `.studio/research.md` with "Deep dives") and
+   `librarian` (find mode → `.studio/reuse.md`). Skip research-lead only for a tiny, familiar job.
+2. For each deep-dive question (max 4): one `researcher` each, **in one message**, appending to research.md
+   under its own heading.
 
 ## Phase 2 — Plan
-1. Spawn `planner` with the project path → `.studio/spec.md` and `.studio/plan.json` (with departments).
+1. Spawn `planner` with the project path → `.studio/spec.md` and `.studio/plan.json` (with departments). It
+   reads brief.md, person.md, research.md, reuse.md and the playbook (`playbooks/<kind>/`: plan.md,
+   playbook.json, quality.md, taste.md).
 2. **Validate the plan yourself**: JSON parses; each task has `id, agent, owns, depends_on, acceptance`;
    no dependency cycles; no unknown ids; concurrent tasks never share a path in `owns`; departments'
    `owns_dirs` don't overlap. Send problems back to the planner (max 2 rounds); fix small ones yourself.
@@ -71,7 +88,7 @@ For each phase in order, for each sub-phase in order:
 
 ## Phase 3b — Execute on the studio floor (mode = floor)
 The xQc-style setup: each department is a live Claude Code session in a CDESK host that the user can
-watch in CDESK's F8 workstation. Each department lead can "swarm" its own subagents.
+watch in CDESK's F8 playbook. Each department lead can "swarm" its own subagents.
 1. **Foundation first, by you**: run phase P1 (shared scaffold, interfaces, configs) with subagents as in 3a,
    so departments start from a working skeleton. Commit.
 2. **Open the floor**: for each department (max = `max_departments` in `studio.config.json`, default 4;
@@ -96,13 +113,21 @@ watch in CDESK's F8 workstation. Each department lead can "swarm" its own subage
 3. Max **3 attempts** per failure (`state.attempts`). Then one re-plan of that piece with `planner`; if it
    still fails, mark it in `failed_tasks`, continue with everything not depending on it, report it at the end.
 
-## Phase 4 — Final verification and review (parallel)
-In one message: `tester` on the whole **Definition of done** from a clean start, and `reviewer` against the
-spec. Fix every `BLOCKER` via the fix loop, then re-test. Fix `SHOULD` items if cheap.
+## Phase 4 — Final verification, critique and review (parallel)
+1. Run the playbook's gates: `python bridge/playbooks.py gates <kind> projects/<slug>` (and the
+   tester runs the gates marked as tester work, e.g. screenshots at several sizes, accessibility checks).
+2. In one message: `tester` on the whole **Definition of done** from a clean start; `reviewer` scoring the
+   result against `playbooks/<kind>/quality.md` and the spec; `empathiser` (review mode) on the
+   screenshots/output against person.md ("does it feel like it was made for them?").
+3. **Critic loop**: any rubric criterion < 4, empathiser score < 4, or a failed required gate → send the
+   specific notes to the owner (`designer`, `animator` or `builder`) and re-check. Max 2 rounds; then report
+   honestly what is still below the bar. Fix every `BLOCKER` via the fix loop. Save scores and screenshots to
+   `.studio/evidence/review.md`.
 
 ## Phase 5 — Delivery
 1. `projects/<slug>/README.md`: what it is, how to run it (exact commands), scope, known limitations.
-2. Stop any department still running. `state.json` → `"status":"delivered"`. Final commit `"Deliver v1"`.
+2. `librarian` (harvest mode): save verified, reusable pieces and lessons to the studio `library/`.
+   Stop any department still running. `state.json` → `"status":"delivered"`. Final commit `"Deliver v1"`.
 3. Report briefly: what was built + the one command to run it; phases, tasks done/failed, anything not
    verified; 2–3 next ideas. Preview it if it's a page or app and a browser tool is available.
 

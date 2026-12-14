@@ -1,0 +1,101 @@
+{
+  "kind": "web-app",
+  "title": "Web app",
+  "description": "Interactive application with state, flows and possibly a backend.",
+  "match_words": [
+    "app",
+    "web app",
+    "dashboard",
+    "tracker",
+    "todo",
+    "saas",
+    "crud",
+    "form",
+    "login",
+    "admin",
+    "planner",
+    "calculator",
+    "editor"
+  ],
+  "environment": "web-app",
+  "departments": [
+    {
+      "name": "frontend",
+      "agent": "builder",
+      "owns_dirs": [
+        "src/",
+        "index.html"
+      ],
+      "focus": "state, routing, forms"
+    },
+    {
+      "name": "design",
+      "agent": "designer",
+      "owns_dirs": [
+        "src/styles/",
+        "src/components/ui/",
+        "public/"
+      ],
+      "focus": "tokens, layout, accessibility"
+    },
+    {
+      "name": "backend",
+      "agent": "builder",
+      "owns_dirs": [
+        "server/",
+        "api/",
+        "db/"
+      ],
+      "focus": "only if data must persist"
+    },
+    {
+      "name": "qa",
+      "agent": "tester",
+      "owns_dirs": [
+        "tests/",
+        ".studio/qa/"
+      ],
+      "focus": "unit and end-to-end flows"
+    }
+  ],
+  "agents": [
+    "designer"
+  ],
+  "skills": [
+    "design"
+  ],
+  "gates": [
+    {
+      "name": "unit tests",
+      "command": "npm test --silent",
+      "when": "phase",
+      "required": false,
+      "needs": "npm"
+    },
+    {
+      "name": "primary journey",
+      "command": null,
+      "when": "phase",
+      "required": true,
+      "needs": "playwright",
+      "how": "Tester runs the main user journey end to end via the Playwright MCP."
+    },
+    {
+      "name": "console errors",
+      "command": null,
+      "when": "final",
+      "required": true,
+      "needs": "playwright",
+      "how": "Zero console errors across all screens."
+    },
+    {
+      "name": "axe",
+      "command": null,
+      "when": "final",
+      "required": false,
+      "needs": "playwright",
+      "how": "axe: 0 serious issues; keyboard-only pass."
+    }
+  ],
+  "rubric": "quality.md"
+}

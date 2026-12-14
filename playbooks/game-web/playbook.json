@@ -1,0 +1,104 @@
+{
+  "kind": "game-web",
+  "title": "Web game",
+  "description": "Browser game (Phaser or Three.js) playable within a minute.",
+  "match_words": [
+    "game",
+    "play",
+    "phaser",
+    "three.js",
+    "arcade",
+    "platformer",
+    "shooter",
+    "puzzle",
+    "browser game",
+    "html5",
+    "canvas",
+    "snake",
+    "tetris"
+  ],
+  "environment": "game-web",
+  "departments": [
+    {
+      "name": "engine",
+      "agent": "builder",
+      "owns_dirs": [
+        "package.json",
+        "vite.config.*",
+        "src/main.*",
+        "src/core/"
+      ],
+      "focus": "loop, scenes, input"
+    },
+    {
+      "name": "gameplay",
+      "agent": "builder",
+      "owns_dirs": [
+        "src/game/"
+      ],
+      "focus": "rules, scoring, difficulty"
+    },
+    {
+      "name": "art-audio",
+      "agent": "builder",
+      "owns_dirs": [
+        "public/assets/",
+        "src/art/"
+      ],
+      "focus": "sprites, sfx, licenses"
+    },
+    {
+      "name": "ui",
+      "agent": "designer",
+      "owns_dirs": [
+        "src/ui/",
+        "index.html",
+        "src/style.css"
+      ],
+      "focus": "menus, HUD, pause"
+    },
+    {
+      "name": "qa",
+      "agent": "tester",
+      "owns_dirs": [
+        "tests/",
+        ".studio/qa/"
+      ],
+      "focus": "playthroughs, balance"
+    }
+  ],
+  "agents": [
+    "designer",
+    "animator"
+  ],
+  "skills": [
+    "design",
+    "animation"
+  ],
+  "gates": [
+    {
+      "name": "build",
+      "command": "npm run build --silent",
+      "when": "final",
+      "required": true,
+      "needs": "npm"
+    },
+    {
+      "name": "playthrough",
+      "command": null,
+      "when": "phase",
+      "required": true,
+      "needs": "playwright",
+      "how": "Tester plays start to game over and restart without reload; zero console errors."
+    },
+    {
+      "name": "frame rate",
+      "command": null,
+      "when": "final",
+      "required": false,
+      "needs": "playwright",
+      "how": "Roughly 60 fps at default size on a mid laptop."
+    }
+  ],
+  "rubric": "quality.md"
+}

@@ -1,0 +1,35 @@
+{
+  "_doc": "Editable rules for slop.py. phrases: case-insensitive regex matched on text lines. severity fail|warn.",
+  "phrases": [
+    {"pattern": "unlock the power", "severity": "fail", "why": "AI marketing cliche"},
+    {"pattern": "\\belevate (your|the|my|our)\\b", "severity": "fail", "why": "AI marketing cliche"},
+    {"pattern": "\\bseamless(ly)?\\b", "severity": "fail", "why": "AI marketing cliche"},
+    {"pattern": "\\brevolutioni[sz](e|es|ing)\\b", "severity": "fail", "why": "AI marketing cliche"},
+    {"pattern": "in today'?s fast[- ]paced world", "severity": "fail", "why": "AI opener"},
+    {"pattern": "cutting[- ]edge", "severity": "fail", "why": "empty superlative"},
+    {"pattern": "game[- ]changer", "severity": "fail", "why": "empty superlative"},
+    {"pattern": "lorem ipsum", "severity": "fail", "why": "placeholder copy"},
+    {"pattern": "\\bdolor sit amet\\b", "severity": "fail", "why": "placeholder copy"},
+    {"pattern": "trusted by", "severity": "warn", "why": "needs real logos or numbers, otherwise remove"},
+    {"pattern": "\\bdelve\\b", "severity": "warn", "why": "AI vocabulary"},
+    {"pattern": "\\btapestry\\b", "severity": "warn", "why": "AI vocabulary"},
+    {"pattern": "take (it|your .{1,20}) to the next level", "severity": "warn", "why": "empty superlative"}
+  ],
+  "placeholder_images": [
+    {"pattern": "via\\.placeholder\\.com|placehold\\.co|placekitten|dummyimage\\.com", "severity": "warn", "why": "placeholder image service"},
+    {"pattern": "picsum\\.photos", "severity": "warn", "why": "random stock image"},
+    {"pattern": "source\\.unsplash\\.com", "severity": "warn", "why": "random Unsplash image"}
+  ],
+  "gradient": {
+    "severity": "fail",
+    "purple_hue": [250, 300],
+    "blue_hue": [195, 245],
+    "min_saturation": 0.25
+  },
+  "emoji_bullets": {"severity": "warn"},
+  "fonts": {"max_families": 3, "single_generic": ["inter", "roboto", "arial", "helvetica", "system-ui", "sans-serif"], "severity": "warn"},
+  "center_all": {"severity": "warn", "min_centered_blocks": 4, "ratio": 0.8},
+  "backdrop_blur": {"max": 5, "severity": "warn"},
+  "scan_ext": [".html", ".htm", ".css", ".scss", ".js", ".jsx", ".ts", ".tsx", ".md", ".vue", ".svelte"],
+  "skip_dirs": [".git", "node_modules", ".studio", "__pycache__", ".next", ".cache", "coverage"]
+}
