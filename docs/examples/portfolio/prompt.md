@@ -1,0 +1,1 @@
+every portfolio site looks like the same ai garbage, purple gradients and 'elevate your brand' crap. im a 3d artist and i want mine to actually feel like me not some template. also it has to load fast my old one took forever
