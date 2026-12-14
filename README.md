@@ -1,0 +1,113 @@
+# Agent Studio
+
+Give it an idea. A Director agent plans it in phases and departments, runs a team of AI agents in
+parallel, tests, fixes, reviews, and hands you the finished project. For big builds it opens a
+**studio floor**: department leads run as live Claude Code sessions that you watch in
+[CDESK](https://github.com/pranavshantagiri/CDESK), the way xQc runs separate sessions for cars, the
+island, graphics and gameplay.
+
+## Use it
+
+In the Claude desktop app (Code tab), open this folder and type:
+```
+/studio a habit tracker web app with streaks and dark mode
+```
+Or from a terminal:
+```powershell
+cd $HOME\Desktop\agent-studio
+.\studio.ps1 "a habit tracker web app with streaks and dark mode"
+```
+
+| Command | What it does |
+|---|---|
+| `/studio <idea>` | New project. Up to 3 quick questions if the idea is vague. |
+| `/studio --auto <idea>` | No questions — fully hands-off. |
+| `/studio --floor <idea>` | Force the studio floor (departments live in CDESK). |
+| `/studio --lite <idea>` | Never use the floor (cheapest). |
+| `/studio resume <slug>` | Continue a stopped project. |
+| `/studio status` | Status of every project. |
+| `/swarm <job>` | "Swarm it": split a job into parallel agents right now. |
+
+Each idea is built in `projects/<slug>/`, its own git repo with a commit per phase.
+
+## The pipeline
+
+```
+ Idea
+  │
+ P0 Kickoff ─── Director: brief, ≤3 questions, project folder + git repo
+ P1 Research ── researcher ×1–3 in parallel (only if needed)
+ P2 Plan ────── planner → spec.md + plan.json (phases → sub-phases → departments → tasks)
+  │               Director validates deps, cycles, file ownership; picks the mode
+  ▼
+ P3 Execute
+  ├─ subagents: waves of ≤4 parallel agents, each owning its own files
+  └─ floor:     P1 foundation by subagents, then department sessions in CDESK
+                (gameplay ‖ art ‖ world ‖ audio …), each swarming its own subagents,
+                talking through the team channel, Director routing and checking in
+  │  phase gate: tester verifies ──fail──► debugger ► tester (≤3 tries)
+  ▼
+ P4 Verify ──── tester (definition of done) ‖ reviewer (spec, bugs, security)
+ P5 Deliver ─── README, run command, report, next ideas
+```
+
+**The studio floor is used when** you pass `--floor`, or the plan has ≥ 3 departments and ≥ 12 tasks
+and CDESK is built. Otherwise everything runs as subagents inside one session.
+
+## The team
+
+| Agent | Model | Role |
+|---|---|---|
+| Director (main session) | your choice | Plans the run, delegates, routes, verifies, reports |
+| **planner** | main | Spec + phased plan with departments, file ownership, acceptance criteria |
+| **designer** | main | Visual/UX direction and UI files |
+| **reviewer** | main | Final critical review |
+| **builder** | Sonnet | Implements one task in its own files, self-checks |
+| **tester** | Sonnet | Runs things to verify; never fixes code |
+| **debugger** | Sonnet | Root-causes and fixes failures |
+| **researcher** | Sonnet | Libraries, APIs, docs; read-only |
+| Department leads | Sonnet (config) | Live CDESK sessions on the floor, one per department |
+
+Limits: ≤ 4 subagents at once, ≤ 4 departments on the floor (`max_departments`). More agents cost
+more and can freeze a PC; xQc's crashed at 53.
+
+## The bridge: `studio-bridge` ↔ CDESK
+
+`bridge/studio_bridge.py` is an MCP server with no dependencies, registered in `.mcp.json`.
+Claude asks once to enable it the first time you open this folder.
+
+| Tool | Does |
+|---|---|
+| `studio_projects`, `studio_board` | Project list; task board (✓ ✗ ·) with departments |
+| `channel_post`, `channel_read` | Shared team channel per project (`.studio/channel.jsonl`) |
+| `cdesk_hosts` | CDESK hosts, tagged with their studio department |
+| `department_spawn` | Start a department lead as a persistent Claude session in a `cdeskd` host |
+| `department_peek` | Read its current screen; flags when it waits for your approval |
+| `department_send` | Type orders into it. **Refuses** if a permission or trust prompt is showing |
+| `department_stop` | Stop it |
+
+**Watching the floor:** run `.\cdesk.cmd` in CDESK, press **F8**, and open the department hosts in
+tabs or split panes. Approve their permission prompts there; the Director never does it for you.
+
+Setup: CDESK's host must be built once (`cargo build --locked -p cdesk-daemon` in CDESK). Paths
+and limits live in `studio.config.json`:
+```json
+{ "cdeskd": "...\\CDESK\\target\\debug\\cdeskd.exe", "claude": "claude.exe",
+  "max_departments": 4, "department_model": "sonnet" }
+```
+
+## Project memory (`projects/<slug>/.studio/`)
+`brief.md` · `research.md` · `spec.md` · `design.md` · `plan.json` · `state.json` · `log.md` ·
+`channel.jsonl` · `departments.json` · `departments/<name>.md` (standing orders)
+
+## Develop the studio
+```powershell
+python -m unittest discover -s tests -v
+```
+The CDESK tests start real `cdeskd` hosts running `cmd.exe` (never Claude) and stop them.
+They're skipped if CDESK isn't built. See `CHANGELOG.md`.
+
+## Connect more tools (MCP)
+Every agent inherits the MCP servers connected to Claude Code. Add a browser for testing web apps,
+Blender for 3D, Figma for design, Roblox Studio for Roblox games, and the whole team gains that
+ability. Use the Claude app's connector settings or `claude mcp add`.

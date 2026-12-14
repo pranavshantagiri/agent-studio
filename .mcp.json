@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "studio-bridge": {
+      "command": "python",
+      "args": ["bridge/studio_bridge.py"]
+    }
+  }
+}

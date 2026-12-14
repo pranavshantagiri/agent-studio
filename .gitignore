@@ -1,0 +1,9 @@
+# Projects are built in their own repositories
+projects/*
+!projects/.gitkeep
+
+__pycache__/
+*.pyc
+.venv/
+*.tmp
+.claude/settings.local.json
