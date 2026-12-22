@@ -1,11 +1,15 @@
 # Agent Studio
 
-Give it an idea. A Director agent plans it in phases and departments, runs a team of AI agents in
-parallel, tests, fixes, reviews, and hands you the finished project. For big builds it opens a
-**studio floor**: department leads run as live Claude Code sessions that you watch in
-[CDESK](https://github.com/pranavshantagiri/CDESK), the way xQc runs separate sessions for cars, the
-island, graphics and gameplay.
+Type an idea. A Director agent plans it, runs a team of AI agents in parallel, tests the result, fixes what breaks
+and hands you a finished project. It runs inside Claude Code, on Windows.
 
+[![A camera flies through a wooden cabinet of seven rooms, one for each part of the studio](docs/media/studio-tour.webp)](docs/examples/studio-tour)
+
+That tour is itself something the studio makes: one offline HTML file, or an editable PowerPoint. Download the repository and
+open [`docs/examples/studio-tour/deck.html`](docs/examples/studio-tour/deck.html), then press the right arrow.
+
+**Want to help build it?** The studio has no Unreal Engine playbook, has never run on a Mac, and needs people who know their tools.
+See [good places to start](#help-build-it).
 
 > **Agent Studio vs CDESK.** Agent Studio is the *crew and the method*: agents, skills, playbooks and a small
 > Python bridge that run inside Claude Code. [CDESK](https://github.com/pranavshantagiri/CDESK) is the
@@ -47,7 +51,9 @@ cd $HOME\Desktop\agent-studio
 | `/studio resume <slug>` | Continue a stopped project. |
 | `/studio status` | Status of every project. |
 | `/studio help` | What to type, and what to do when something goes wrong ([docs/HELP.md](docs/HELP.md)). |
+| `/ppt <what you want>` | A designed, editable PowerPoint file with camera flights between slides. |
 | `/zoom <what you want>` | A zooming, Prezi-style presentation as one offline HTML file. |
+| `/no-ai-credit [idea]` | No AI co-author lines in your commits, from the start or cleaned up afterwards. |
 | `/swarm <job>` | "Swarm it": split a job into parallel agents right now. |
 
 Each idea is built in `projects/<slug>/`, its own git repo with a commit per phase.
@@ -112,13 +118,24 @@ and CDESK is built. Otherwise everything runs as subagents inside one session.
 Limits: ≤ 4 subagents at once, ≤ 4 departments on the floor (`max_departments`). More agents cost
 more and can freeze a PC; xQc's crashed at 53.
 
-## Zooming presentations
+## Presentations
 
-The `zoom-deck` skill builds presentations where a camera flies around one big picture. Use `/zoom <what presentation you
-want>` (or `/zoom-deck`, the same thing) for a quick one, with your own notes and photos or just a topic, or give `/studio` the topic and a crew builds it: one agent draws the canvas, others each write their
-own stop at the same time, and `assemble.py` joins them into a single HTML file that works offline. Open
-[docs/examples/studio-tour/deck.html](docs/examples/studio-tour/deck.html) in a browser and press the right arrow
-for a tour of the studio itself. How it works: [docs/ZOOM-DECK.md](docs/ZOOM-DECK.md).
+One idea, two files. `/zoom` makes a page where a camera flies around one big picture. `/ppt` makes the same thing for
+PowerPoint: the words, pictures and notes are real objects you can edit, and the Morph transition flies the camera.
+
+![The deep-sea example playing in PowerPoint, from a paper boat down to an anglerfish](docs/media/powerpoint.webp)
+
+| Example | In the browser | In PowerPoint | How the art was made |
+|---|---|---|---|
+| How the studio works | [deck.html](docs/examples/studio-tour/deck.html) | [deck.pptx](docs/examples/studio-tour/deck.pptx) | [scene.py](docs/examples/studio-tour/scene.py) |
+| How deep is the sea? | [deck.html](docs/examples/deep-sea/deck.html) | [deck.pptx](docs/examples/deep-sea/deck.pptx) | [scene.py](docs/examples/deep-sea/scene.py) |
+
+The pictures are real 3D scenes, built and lit by a short Python file in [Blender](https://www.blender.org), so an agent can
+make a new one for your topic. Without Blender, decks use your photos or drawn art.
+
+For a bigger deck, `/studio a zooming presentation about <topic>` puts a crew on it: one agent makes the canvas and others each
+write a stop at the same time. How that works: [docs/ZOOM-DECK.md](docs/ZOOM-DECK.md). The skill is also available
+by itself: [zoom-deck](https://github.com/pranavshantagiri/zoom-deck).
 
 ## The bridge: `studio-bridge` ↔ CDESK
 
@@ -186,3 +203,28 @@ They're skipped if CDESK isn't built. See `CHANGELOG.md`.
 Every agent inherits the MCP servers connected to Claude Code. Add a browser for testing web apps,
 Blender for 3D, Figma for design, Roblox Studio for Roblox games, and the whole team gains that
 ability. Use the Claude app's connector settings or `claude mcp add`.
+
+## Help build it
+
+The studio is only as good as what it knows about each kind of project. If you know a tool well, you can teach it to every
+agent, often without writing code: a playbook is a few Markdown and JSON files.
+
+![Commands running in a terminal: health check, building a deck, exporting PowerPoint, and removing AI credit](docs/media/commands.webp)
+
+| Wanted | You should know |
+|---|---|
+| **Unreal Engine playbook** and connector | Unreal 5, Blueprints or C++ |
+| **Unity and Roblox**, proven on real projects | either engine |
+| **Mac and Linux support** | shell scripts, Claude Code |
+| **Decks in Safari, Firefox and Keynote** | nothing, just have them |
+| **More art kits** for decks | Blender and Python |
+| **A second-screen presenter view** | plain JavaScript |
+
+Start with [CONTRIBUTING.md](CONTRIBUTING.md), see everything planned in [ROADMAP.md](ROADMAP.md), or pick a
+[good first issue](https://github.com/pranavshantagiri/agent-studio/issues?q=is%3Aopen+label%3A%22good+first+issue%22).
+
+## Licence
+
+[MIT](LICENSE). The writing guide in `.claude/skills/taste-copywriting` is from
+[Taste Skill](https://github.com/Leonxlnx/taste-skill) (MIT). The examples embed Bricolage Grotesque, Familjen Grotesk and
+Anybody under the SIL Open Font License; each licence is beside its font.

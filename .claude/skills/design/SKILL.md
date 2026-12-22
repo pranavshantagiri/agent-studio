@@ -6,6 +6,7 @@ description: Studio design rules — pick one visual direction, write the projec
 # Design
 
 ## 1. Direction first (write `.studio/design.md` before any UI)
+Use the `art-direction` skill to choose the look. Then record:
 - One sentence of intent: who plays/uses it, the mood, and one reference ("arcade neon, like a 90s cabinet").
 - **Palette**: 1 background, 1 surface, 1 text, 1 muted text, 1 accent, 1 danger/success. Hex values.
   Check text contrast ≥ 4.5:1 (≥ 3:1 for large text/HUD numbers).

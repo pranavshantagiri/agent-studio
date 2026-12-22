@@ -1,6 +1,17 @@
 # Changelog
 
 ## Unreleased
+- **PowerPoint mode**: `/ppt <what you want>` and `.\studio.ps1 -Ppt`. `to_pptx.py` turns a zoom deck into a .pptx with editable
+  text, pictures, links, steps and notes; one cropped picture and the Morph transition do the camera flight.
+- **Better-looking decks**: `diorama.py` builds lit miniature and cut-paper scenes with Blender; new `plain` cards (words straight
+  on the art); controls that float and fade away; the overview fills the screen. The studio tour has new art, and there
+  is a second example, `docs/examples/deep-sea/`.
+- **Art direction**: new `art-direction` skill, and `taste-copywriting` from Taste Skill (MIT). The designer uses both.
+- **`/no-ai-credit`**: keeps AI credit lines out of a project's commits from the start, or removes them later
+  (`bridge/credit.py`). It never pushes, and it keeps a backup branch.
+- Fixed: "an open world Unity game" picked the Godot playbook. Naming an engine now decides it.
+- Fixed: a worker held by a budget limit was told that the user had paused it. It now says which limit, and when.
+- MIT licence, `CONTRIBUTING.md`, `ROADMAP.md` and issue forms: contributors welcome.
 - **Zoom decks**: the `zoom-deck` skill (zooming, Prezi-style presentations as one offline HTML file) is now part of
   the studio, with a `zoom-deck` playbook. A deck can be split into a `map.json` and one folder per stop, so
   several agents build one canvas at once; `assemble.py` joins and checks them (`docs/ZOOM-DECK.md`).

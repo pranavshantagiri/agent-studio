@@ -88,13 +88,14 @@ def on_pre_tool(data: dict) -> None:
     if mode == "pause":
         worker["state"] = "paused"
         rt.save_worker(worker)
-        rt.log_event(worker["id"], "paused", "held by the user")
+        why = rt.pause_reason(worker)
+        rt.log_event(worker["id"], "paused", f"held {why}")
         deadline = time.time() + PAUSE_LIMIT
         while mode == "pause" and time.time() < deadline:
             time.sleep(1.5)
             mode, redirects = rt.standing(worker)
         if mode == "pause":
-            block("STUDIO CONTROL: PAUSED by the user for a long time. Stop here and reply with STATUS: paused "
+            block(f"STUDIO CONTROL: PAUSED {why}. Stop here and reply with STATUS: paused "
                   "and a summary of your progress.")
         worker["state"] = "running"
         rt.log_event(worker["id"], "resumed", "")

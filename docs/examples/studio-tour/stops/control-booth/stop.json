@@ -1,28 +1,30 @@
 {
-  "title": "You can steer anyone, any time",
-  "ink": "#ffffff",
+  "title": "Steer anyone, any time",
+  "ink": "#fff4dc",
+  "titleBox": {
+    "x": 90,
+    "y": 66,
+    "w": 1440,
+    "size": 100
+  },
   "elements": [
     {
-      "type": "list",
+      "type": "text",
       "x": 90,
-      "y": 225,
-      "w": 560,
-      "size": 40,
-      "items": [
-        "**Pause** or **resume**",
-        "**Stop**",
-        "**Redirect** with new orders"
-      ]
+      "y": 205,
+      "w": 1290,
+      "size": 44,
+      "text": "**Pause, stop or redirect** any agent, just by saying so."
     },
     {
       "type": "text",
-      "x": 780,
-      "y": 225,
-      "w": 700,
-      "text": "Say it in the chat, or add **--review** to approve the plan and every phase.",
-      "size": 40,
+      "x": 90,
+      "y": 275,
+      "w": 1290,
+      "size": 44,
+      "text": "Add **--review** to approve the plan and every phase.",
       "step": 1
     }
   ],
-  "notes": "Orders can go to one worker, a department or everyone, and take effect at the worker's next step. By default the studio runs from idea to delivery by itself. With --review it stops for your OK after the plan and after each phase."
+  "notes": "Orders take effect at the agent's next step. By default the studio runs from idea to delivery by itself. With --review it stops for your OK after the plan and after each phase."
 }

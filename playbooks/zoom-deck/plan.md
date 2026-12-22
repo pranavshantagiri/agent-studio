@@ -2,7 +2,7 @@
 
 Environment: `web-app` (someone has to look at the deck in a browser). Files, formats and the assembler:
 `docs/ZOOM-DECK.md`. Drawing and field reference: `.claude/skills/zoom-deck/`. All in the studio folder, so give
-agents full paths. Output is one offline `deck.html`. If the user needs an editable .pptx, this is the wrong playbook.
+agents full paths. Output is one offline `deck.html`, and `deck.pptx` from `scripts/to_pptx.py` when they want PowerPoint.
 
 A deck of 5 stops or fewer with simple content doesn't need a crew: one `designer` task following the skill is enough.
 

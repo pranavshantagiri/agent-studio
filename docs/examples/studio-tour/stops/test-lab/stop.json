@@ -1,32 +1,21 @@
 {
-  "title": "Nothing is done until it's tested",
+  "title": "It isn't done until it's tested",
+  "ink": "#fff4dc",
+  "titleBox": {
+    "x": 90,
+    "y": 66,
+    "w": 1440,
+    "size": 96
+  },
   "elements": [
     {
-      "type": "card",
+      "type": "text",
       "x": 90,
-      "y": 225,
-      "w": 440,
-      "title": "Tester",
-      "text": "Runs it and keeps the proof."
-    },
-    {
-      "type": "card",
-      "x": 570,
-      "y": 225,
-      "w": 440,
-      "title": "Debugger",
-      "text": "Finds the cause and fixes it.",
-      "step": 1
-    },
-    {
-      "type": "card",
-      "x": 1050,
-      "y": 225,
-      "w": 440,
-      "title": "Reviewer",
-      "text": "Judges the whole thing.",
-      "step": 2
+      "y": 205,
+      "w": 1290,
+      "size": 44,
+      "text": "A tester runs it and keeps the proof. If it breaks, a debugger finds the cause and it goes round again."
     }
   ],
-  "notes": "The tester never fixes code and the builder never marks their own work as done. A failure goes to the debugger and back to the tester, up to three times. After that the studio re-plans that piece, or reports honestly that it failed."
+  "notes": "Builders never mark their own work as done, and testers never fix code. A failure gets up to three attempts. After that the studio re-plans that piece, or tells you honestly that it failed."
 }

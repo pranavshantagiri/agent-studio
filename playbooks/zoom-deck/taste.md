@@ -5,6 +5,8 @@ giving it a point of view. Pick **one** direction, write it in `.studio/design.m
 
 | Direction | Good for | Palette and theme | Avoid |
 |---|---|---|---|
+| **Built miniature** | How things work, organisations, places | Painted rooms in pale ply, one accent running through; Blender | Tiny props lost in a big room |
+| **Cut paper** | Nature, stories, teaching | Five or six steps of one colour, real shadows between layers; Blender | Filling every layer with detail |
 | **Cutaway** | Organisations, products, bodies, "how it works" | Paper outside, one flat colour per room; `paper`, outlined cards | Rooms that are empty boxes |
 | **Survey map** | Journeys, history, strategy, choices | Two land tones, one water, one route colour; `paper` | Decorative compass roses, fake place names |
 | **Blueprint** | Engineering, plans, proposals | One deep blue, white line, one warning colour; `night` with a changed `bg` | Glows and grids so dense they fight the text |

@@ -1,6 +1,6 @@
 ---
 name: zoom-deck
-description: Builds zooming presentations, where a camera flies around one big illustrated canvas instead of flipping through slides (like Prezi). Produces one offline HTML file with animated cards, images, a map view, speaker notes and dives into tiny nested frames. Use this whenever someone asks for a zoom deck, a Prezi or Prezi-style presentation, a zooming or canvas presentation, an infinite canvas deck, or slides that zoom, pan or fly between points, even if they only describe the effect. Not for .pptx files or ordinary linear slides.
+description: Builds zooming presentations, where a camera flies around one big illustrated canvas instead of flipping through slides (like Prezi). Produces one offline HTML file with animated cards, images, a map view, speaker notes and dives into tiny nested frames. Use this whenever someone asks for a zoom deck, a Prezi or Prezi-style presentation, a zooming or canvas presentation, an infinite canvas deck, or slides that zoom, pan or fly between points, even if they only describe the effect. Also exports an editable PowerPoint (.pptx) with Morph camera moves. Not for ordinary linear slides.
 ---
 
 # Zoom deck
@@ -31,7 +31,9 @@ If the user asked for help, or gave no topic at all, show the "Zooming presentat
 2. **Choose the picture.** Find one scene that contains every point, such as a
    landscape, a building cut in half, a map, a machine or a timeline road. This is
    what makes zooming worth it: where a point sits should mean something. Read
-   `references/design.md` before you draw.
+   `references/design.md` before you draw, and decide the look with the `art-direction`
+   skill if you have it. A lit 3D miniature or layered paper (`scripts/diorama.py`, needs
+   Blender) or good photographs look far better than flat SVG shapes. Use those first.
 3. **Place the frames, then draw.** Work on a canvas around 6400 x 3600. Decide
    where each frame goes first, then draw `world.svg` so each frame has calm space
    behind its text and the art sits around it.
@@ -46,8 +48,9 @@ If the user asked for help, or gave no topic at all, show the "Zooming presentat
    `zoomDeck.next()` moves on and `zoomDeck.state().flying` says when it has landed.
    If you can't open a browser, tell the user it hasn't been looked at.
 7. **Hand over** the path of the HTML file and the main keys: arrows to move, O for
-   the map, N for notes, F for full screen. It is a web page, not a .pptx: say so if they
-   asked for a PPT.
+   the map, N for notes, F for full screen. If they want PowerPoint,
+   run `scripts/to_pptx.py` on the deck folder: it writes an editable .pptx that flies
+   with the Morph transition. Look at its slides too, because its fonts differ.
 
 ## A small deck
 

@@ -1,0 +1,9 @@
+name: Something is broken
+description: A command, agent or deck didn't do what it should.
+labels: [bug]
+body:
+  - type: textarea
+    attributes: {label: What happened?, description: "What you typed, what you expected and what you got. Remove private details from any logs."}
+    validations: {required: true}
+  - type: textarea
+    attributes: {label: Your setup, description: "Paste the output of: python bridge/doctor.py"}

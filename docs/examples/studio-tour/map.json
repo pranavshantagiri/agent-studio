@@ -1,97 +1,76 @@
 {
-  "title": "A tour of Agent Studio",
+  "title": "Agent Studio",
   "theme": {
     "preset": "paper",
-    "cards": "outlined",
-    "ink": "#22302f",
-    "panelInk": "#22302f",
-    "panel": "#fffdf6",
-    "accent": "#a8432b",
-    "bg": "#dfe9e4"
+    "cards": "plain",
+    "ink": "#1c1f24",
+    "bg": "#dfe2df",
+    "panel": "#fff8ea",
+    "panelInk": "#1c1f24",
+    "accent": "#ffb000",
+    "displayFile": "fonts/bricolage-grotesque.woff2",
+    "bodyFile": "fonts/familjen-grotesk.woff2"
   },
   "world": {
     "w": 6400,
     "h": 3600,
-    "background": "world.svg",
-    "decor": [
-      {
-        "src": "decor/cloud.svg",
-        "x": 5150,
-        "y": 420,
-        "w": 620,
-        "motion": "float"
-      },
-      {
-        "src": "decor/wheel.svg",
-        "x": 3465,
-        "y": 2374,
-        "w": 230,
-        "motion": "spin"
-      },
-      {
-        "src": "decor/reel.svg",
-        "x": 4385,
-        "y": 1426,
-        "w": 160,
-        "motion": "spin"
-      }
-    ]
+    "background": "world.webp"
   },
   "plots": [
     {
       "id": "front-desk",
-      "x": 265,
-      "y": 1917,
-      "w": 1400,
+      "x": 605,
+      "y": 319,
+      "w": 1640,
       "point": "A rough idea is enough to start"
     },
     {
       "id": "reading-room",
-      "x": 265,
-      "y": 987,
-      "w": 1400,
+      "x": 2380,
+      "y": 319,
+      "w": 1640,
       "point": "Look wide first, then dig"
     },
     {
       "id": "drawing-room",
-      "x": 1765,
-      "y": 987,
-      "w": 1400,
+      "x": 4200,
+      "y": 319,
+      "w": 1640,
       "point": "Every file gets one owner"
     },
     {
       "id": "workshop",
-      "x": 1765,
-      "y": 1917,
-      "w": 1400,
+      "x": 3400,
+      "y": 1339,
+      "w": 1640,
       "point": "Up to four agents build at once"
     },
     {
       "id": "one-bench",
-      "x": 2221,
-      "y": 2420,
-      "w": 110,
-      "point": "This deck was built in pieces"
+      "x": 4010.3,
+      "y": 1952,
+      "w": 172,
+      "point": "One canvas, many hands"
     },
     {
       "id": "test-lab",
-      "x": 3265,
-      "y": 1917,
-      "w": 1400,
+      "x": 730,
+      "y": 1339,
+      "w": 1640,
       "point": "Nothing is done until it's tested"
     },
     {
       "id": "control-booth",
-      "x": 3265,
-      "y": 987,
-      "w": 1400,
+      "x": 800,
+      "y": 2359,
+      "w": 1640,
       "point": "You can steer anyone, any time"
     },
     {
       "id": "loading-bay",
-      "x": 4765,
-      "y": 1917,
-      "w": 1400,
+      "x": 4080,
+      "y": 2359,
+      "w": 1640,
       "point": "You leave with something that runs"
     }
   ],
@@ -108,5 +87,5 @@
     "loading-bay",
     "overview"
   ],
-  "notes": "This building is the whole studio. An idea comes in at the front door on the left and leaves from the loading bay on the right. Every room is a phase of the work."
+  "notes": "Follow the yellow marble. It is an idea, and it rolls through every room of the studio on one rail. It goes in at the top left, and what comes out at the bottom right is a thing that runs."
 }

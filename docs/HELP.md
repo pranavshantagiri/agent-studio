@@ -9,8 +9,10 @@ Type these in Claude Code with this folder open. You don't need a polished promp
 | Build something new, start to finish | `/studio <idea>` |
 | The same, but approve each step | `/studio --review <idea>` |
 | Do one job quickly with several agents | `/swarm <job>` |
-| Make a zooming presentation | `/zoom <what presentation you want>` |
+| Make a PowerPoint file | `/ppt <what presentation you want>` |
+| Make a zooming presentation for the browser | `/zoom <what presentation you want>` |
 | Make a zooming presentation with a whole crew | `/studio a zooming presentation about <topic>` |
+| Keep AI credit out of commits, or remove it | `/no-ai-credit` |
 | Continue a project that stopped | `/studio resume <name>` |
 | See all projects | `/studio status` |
 | See this help | `/studio help` |
@@ -44,8 +46,24 @@ Just say it in the chat: "pause the tester", "make it darker", "stop everything"
 | F | Full screen |
 | Mouse wheel, drag | Look around; Right returns to the talk |
 
-It doesn't make PowerPoint files; ask for a .pptx if you need one.
-Try the example: open `docs/examples/studio-tour/deck.html`.
+Try the examples: open `docs/examples/studio-tour/deck.html` or `docs/examples/deep-sea/deck.html`.
+
+## PowerPoint
+
+`/ppt why we should switch to solar, 6 slides, for the school board` gives you `deck.pptx`. Text, pictures, links and speaker
+notes are real PowerPoint objects that you can edit. The scene behind them is one picture, and the Morph transition flies
+across it. PowerPoint 2019, 2021 and Microsoft 365 play the flight; older versions show a fade.
+
+Already have a zoom deck? `python .claude/skills/zoom-deck/scripts/to_pptx.py <deck folder>`. It needs
+`python -m pip install python-pptx pillow`. A .pptx uses fonts from the computer it opens on, so choose them with
+`--heading "Arial Black"` and `--body "Segoe UI"`, then look through the slides once.
+
+## No AI credit in your commits
+
+- **At the start**: `/no-ai-credit <your idea>` builds it with no "Co-Authored-By" or "Generated with" lines, ever.
+- **At the end**: `/no-ai-credit` removes those lines from commits you haven't pushed, and keeps a backup branch.
+- **Already pushed?** It asks first, because removing them rewrites public history.
+- `/no-ai-credit undo` turns it off. People who co-wrote a commit are never removed.
 
 ## From PowerShell
 

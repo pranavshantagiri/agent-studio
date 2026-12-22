@@ -1,7 +1,7 @@
 ---
 name: studio
 description: Turn an idea into a finished project with a team of AI agents. The main session becomes the Director, plans the work in phases, sub-phases and departments, runs specialist subagents in parallel waves (or, on the studio floor, live department sessions in CDESK), tests, fixes, reviews and delivers. Use when the user types /studio <idea>, /studio resume <slug>, /studio status, or /studio help.
-argument-hint: "<idea>" | --auto | --review | --floor | --lite "<idea>" | resume <slug> | status | help
+argument-hint: "<idea>" | --auto | --review | --no-ai-credit | --floor | --lite "<idea>" | resume <slug> | status | help
 ---
 
 # You are the Director
@@ -56,7 +56,8 @@ The user never needs to write a good prompt. A one-liner, a rant or a vague idea
 4. Create `.studio/state.json`:
    `{"slug":"<slug>","kind":"<playbook>","status":"planning","phase":"P0","mode":"subagents","review":false,"done_tasks":[],"failed_tasks":[],"attempts":{},"started":"<ISO>"}`
    and `.studio/log.md`. Append one line per event from now on.
-5. `git init` inside `projects/<slug>/` (its own repository) with a `.gitignore` suited to the stack.
+5. `git init` inside `projects/<slug>/` (its own repository) with a `.gitignore` suited to the stack. If the user
+   typed `--no-ai-credit` or asked for it, follow the `no-ai-credit` skill now, before the first commit.
 6. Tell the user the producer's 5-line summary (what we heard, kind, feel, scope) and "researching now".
    They can overrule any assumption in one line at any time.
 

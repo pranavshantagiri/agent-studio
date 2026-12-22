@@ -1,0 +1,15 @@
+name: New or better playbook
+description: Teach the studio a kind of project you know well.
+labels: [enhancement, playbook]
+body:
+  - type: input
+    attributes: {label: Kind of project, placeholder: "Unreal Engine 5 game"}
+    validations: {required: true}
+  - type: textarea
+    attributes: {label: What do beginners get wrong?, description: "The mistakes an agent should be told about first."}
+  - type: textarea
+    attributes: {label: How do you check that it works?, description: "Commands, tests or things to look at."}
+  - type: checkboxes
+    attributes:
+      label: Can you help?
+      options: [{label: I can write it}, {label: I can test it}]

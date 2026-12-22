@@ -1,28 +1,51 @@
 {
-  "title": "This deck was built in pieces",
-  "ink": "#ffffff",
+  "title": "One canvas, many hands",
+  "ink": "#fff4dc",
+  "titleBox": {
+    "x": 90,
+    "y": 66,
+    "w": 1440,
+    "size": 110
+  },
   "elements": [
     {
       "type": "image",
       "x": 90,
       "y": 250,
-      "w": 700,
-      "src": "pieces.svg",
-      "alt": "A map with coloured plots, and three folders feeding into one page",
+      "w": 760,
+      "src": "cabinet.svg",
+      "alt": "The cabinet as a plan: seven coloured plots, one for each room",
       "enter": "fade"
     },
     {
-      "type": "list",
-      "x": 880,
-      "y": 260,
-      "w": 620,
-      "size": 40,
-      "items": [
-        "One map gives every stop a plot",
-        "Each stop lives in its own folder",
-        "One command joins them"
-      ]
+      "type": "card",
+      "x": 950,
+      "y": 250,
+      "w": 560,
+      "title": "A map",
+      "text": "gives every stop its own plot.",
+      "enter": "up"
+    },
+    {
+      "type": "card",
+      "x": 950,
+      "y": 410,
+      "w": 560,
+      "title": "A folder per stop",
+      "text": "holds its words and pictures.",
+      "enter": "up",
+      "step": 1
+    },
+    {
+      "type": "card",
+      "x": 950,
+      "y": 570,
+      "w": 560,
+      "title": "One command",
+      "text": "joins them into this deck.",
+      "enter": "up",
+      "step": 2
     }
   ],
-  "notes": "The file map.json holds the canvas and gives each stop a place. Every stop is a folder with its own words and pictures, so several agents can write at once. The assembler checks the pieces and makes one HTML file."
+  "notes": "This is how a crew builds a zoom deck. The map file holds the canvas and the plots. Every stop is a separate folder, so several agents can write at the same time. The assembler checks the pieces and joins them."
 }

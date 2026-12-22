@@ -1,2 +1,5 @@
 # Generated decks embed their pictures byte for byte, so never convert line endings here.
 docs/examples/studio-tour/** -text
+docs/examples/deep-sea/** -text
+*.webp binary
+*.pptx binary

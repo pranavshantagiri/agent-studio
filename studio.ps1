@@ -6,6 +6,7 @@
 #   .\studio.ps1 -Floor "a city builder game"            # departments as live sessions in CDESK
 #   .\studio.ps1 -Swarm "add sound effects to every button"
 #   .\studio.ps1 -Deck "how coffee gets from farm to cup"  # zooming presentation
+#   .\studio.ps1 -Ppt "how coffee gets from farm to cup"   # PowerPoint file
 #   .\studio.ps1 -Help
 #   .\studio.ps1 -Resume pomodoro-timer
 #   .\studio.ps1 -Status
@@ -17,6 +18,7 @@ param(
     [switch]$Lite,
     [string]$Swarm,
     [string]$Deck,
+    [string]$Ppt,
     [switch]$Help,
     [string]$Resume,
     [switch]$Status,
@@ -51,6 +53,7 @@ if ($Watch)      { python bridge\studioctl.py watch; exit }
 if ($Status)     { $cmd = "/studio status" }
 elseif ($Resume) { $cmd = "/studio resume $Resume" }
 elseif ($Deck)   { $cmd = "/zoom $Deck" }
+elseif ($Ppt)    { $cmd = "/ppt $Ppt" }
 elseif ($Swarm)  { $cmd = "/swarm $Swarm" }
 else {
     if (-not $Idea) { $Idea = Read-Host "What should the studio build?" }

@@ -196,6 +196,17 @@ def standing(worker: dict) -> tuple[str, list[dict]]:
     return mode, redirects
 
 
+def pause_reason(worker: dict) -> str:
+    """Say who paused a worker and when, so a budget limit isn't reported as the user's doing."""
+    last = next((e for e in reversed(orders()) if e.get("action") == "pause" and matches(worker, e.get("target", ""))), None)
+    if not last:
+        return "by the user"
+    when = time.strftime("%d %b %H:%M", time.localtime(last.get("ts", 0)))
+    if last.get("by") == "budget":
+        return f"by the budget guard on {when} ({last.get('message') or 'limit reached'}). Only the user can resume it"
+    return f"by the user on {when}"
+
+
 # ------------------------------------------------------------------ pending launches
 def add_pending(agent_type: str, description: str, prompt: str, parent: str) -> None:
     _write(PENDING / f"{time.time_ns()}-{uuid.uuid4().hex[:6]}.json",

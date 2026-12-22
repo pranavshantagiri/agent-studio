@@ -173,6 +173,15 @@ class Control(Base):
         rt.order("director", "pause")  # a direct order from the user still applies
         self.assertEqual(rt.standing(rt.get_worker("director") or {"id": "director"})[0], "pause")
 
+    def test_pause_reason_names_the_budget_not_the_user(self):
+        self.launch()
+        w = rt.get_worker("a1")
+        rt.order("all", "pause", message="budget run limit $25.00 reached", by="budget")
+        self.assertIn("budget guard", rt.pause_reason(w))
+        self.assertIn("$25.00", rt.pause_reason(w))
+        rt.order("all", "pause")
+        self.assertIn("by the user", rt.pause_reason(w))
+
     def test_shell_receipts(self):
         self.launch()
         self.hook("PostToolUse", agent_id="a1", agent_type="builder", tool_name="Bash", tool_use_id="r1",

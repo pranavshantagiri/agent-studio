@@ -1,38 +1,21 @@
 {
-  "title": "You leave with something that runs",
+  "title": "Leave with something that runs",
+  "ink": "#fff4dc",
   "titleBox": {
     "x": 90,
-    "y": 70,
-    "w": 1420,
-    "size": 84
+    "y": 66,
+    "w": 1330,
+    "size": 88
   },
   "elements": [
     {
-      "type": "card",
+      "type": "text",
       "x": 90,
-      "y": 225,
-      "w": 440,
-      "title": "A project folder",
-      "text": "With its own Git history."
-    },
-    {
-      "type": "card",
-      "x": 570,
-      "y": 225,
-      "w": 440,
-      "title": "One command",
-      "text": "To run it, in the README.",
-      "step": 1
-    },
-    {
-      "type": "card",
-      "x": 1050,
-      "y": 225,
-      "w": 440,
-      "title": "A straight report",
-      "text": "Including what wasn't tested.",
-      "step": 2
+      "y": 205,
+      "w": 1240,
+      "size": 44,
+      "text": "Your own project folder, one command to start it, and a straight report of what was and wasn't tested."
     }
   ],
-  "notes": "Every project gets its own folder and its own Git repository. The final report says what was built, how to run it, and anything that could not be verified. Then go back out and look at the whole building again."
+  "notes": "Every project has its own folder and Git history. The report says what was built, how to run it, and anything that couldn't be verified."
 }

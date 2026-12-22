@@ -31,6 +31,9 @@ def load(kind):
     return data
 
 
+NAMED_TOOLS = {"unity", "unreal", "godot", "roblox", "blender"}
+
+
 def detect(text):
     """Score each kind: each distinct match_word found in text adds 1 point
     (multi-word phrases add their word count). Whole-word, case-insensitive.
@@ -43,6 +46,9 @@ def detect(text):
             w = w.lower().strip()
             if w and re.search(r"(?<![a-z0-9])%s(?![a-z0-9])" % re.escape(w), low):
                 score += len(w.split())
+        tool = kind.rsplit("-", 1)[-1]
+        if tool in NAMED_TOOLS and re.search(r"(?<![a-z0-9])%s(?![a-z0-9])" % tool, low):
+            score += 10  # the user named the tool: that beats words any game could share
         if score:
             out.append((kind, score))
     return sorted(out, key=lambda t: (-t[1], t[0]))

@@ -1,31 +1,21 @@
 {
-  "title": "A rough idea is enough to start",
+  "title": "Start with a rough idea",
+  "ink": "#fff4dc",
+  "titleBox": {
+    "x": 90,
+    "y": 116,
+    "w": 1440,
+    "size": 100
+  },
   "elements": [
     {
       "type": "text",
       "x": 90,
-      "y": 215,
-      "w": 640,
-      "text": "Type **/studio** and a sentence, a rant or a vague hunch.",
-      "size": 40
-    },
-    {
-      "type": "card",
-      "x": 790,
-      "y": 225,
-      "w": 340,
-      "title": "Empathiser",
-      "text": "Works out who it's for."
-    },
-    {
-      "type": "card",
-      "x": 1160,
-      "y": 225,
-      "w": 340,
-      "title": "Producer",
-      "text": "Writes the brief for you.",
-      "step": 1
+      "y": 248,
+      "w": 1180,
+      "size": 44,
+      "text": "A sentence, a rant or a vague hunch. Two agents work out who it's for and turn it into a brief."
     }
   ],
-  "notes": "Two agents work here. The empathiser asks who this is for and what would disappoint them. The producer turns the user's words into a full brief. The studio asks at most three questions, and they can be skipped."
+  "notes": "The empathiser asks who this is for and what would disappoint them. The producer writes the brief. The studio asks at most three questions, and you can skip them."
 }

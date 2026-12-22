@@ -6,6 +6,7 @@ splits a deck into pieces that different agents own, and joins them again with `
 
 | You want | Use | Who works |
 |---|---|---|
+| A PowerPoint file | `/ppt <topic>` | the same, then `to_pptx.py` |
 | A quick deck | `/zoom <topic>` | one agent writes `deck.json` directly |
 | A crafted deck | `/studio a zooming presentation about <topic>` | the `zoom-deck` playbook: a crew on one canvas |
 
@@ -13,7 +14,7 @@ splits a deck into pieces that different agents own, and joins them again with `
 
 ```
 map.json                 the canvas: theme, world, plots, route        one owner (canvas)
-world.svg                the big picture                               one owner (canvas)
+world.webp or .svg       the big picture                               one owner (canvas)
 decor/*.svg              small moving pictures on the canvas           one owner (canvas)
 stops/<id>/stop.json     one stop: title, elements, notes              one owner per stop
 stops/<id>/*.svg|png...  that stop's own pictures                      same owner as the stop

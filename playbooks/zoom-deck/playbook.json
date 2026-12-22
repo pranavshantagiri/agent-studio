@@ -1,7 +1,7 @@
 {
   "kind": "zoom-deck",
   "title": "Zooming presentation",
-  "description": "Prezi-style presentation: a camera flies around one illustrated canvas. One offline HTML file, not .pptx.",
+  "description": "Zooming, Prezi-style presentation: a camera flies around one picture. An offline HTML file and an editable .pptx.",
   "match_words": [
     "presentation",
     "presentations",
@@ -22,24 +22,44 @@
     {
       "name": "canvas",
       "agent": "designer",
-      "owns_dirs": ["map.json", "world.svg", "decor/"],
+      "owns_dirs": [
+        "map.json",
+        "world.svg",
+        "decor/"
+      ],
       "focus": "the picture, the plots and the route"
     },
     {
       "name": "stops",
       "agent": "builder",
-      "owns_dirs": ["stops/"],
+      "owns_dirs": [
+        "stops/"
+      ],
       "focus": "one task per stops/<id>/ folder: words, pictures, notes, reveals"
     },
     {
       "name": "qa",
       "agent": "tester",
-      "owns_dirs": [".studio/qa/", ".studio/evidence/"],
+      "owns_dirs": [
+        ".studio/qa/",
+        ".studio/evidence/"
+      ],
       "focus": "looks at every stop, rehearses the talk"
     }
   ],
-  "agents": ["designer", "builder", "animator", "tester"],
-  "skills": ["zoom-deck", "design", "animation"],
+  "agents": [
+    "designer",
+    "builder",
+    "animator",
+    "tester"
+  ],
+  "skills": [
+    "zoom-deck",
+    "art-direction",
+    "taste-copywriting",
+    "design",
+    "animation"
+  ],
   "gates": [
     {
       "name": "pieces fit",

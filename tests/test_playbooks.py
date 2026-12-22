@@ -57,6 +57,11 @@ def make_site(files):
 
 
 class Playbooks(unittest.TestCase):
+    def test_a_named_engine_wins_over_shared_words(self):
+        for text, kind in (("an open world unity racing game", "game-unity"), ("open world 3d game in godot", "game-godot"),
+                           ("a browser-style physics game for roblox", "game-roblox")):
+            self.assertEqual(ws.detect(text)[0][0], kind, text)
+
     def test_all_kinds_present_and_valid(self):
         self.assertTrue(KINDS <= set(ws.list_kinds()))
         envnames = set(envs.list_envs())
