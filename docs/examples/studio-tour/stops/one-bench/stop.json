@@ -1,0 +1,28 @@
+{
+  "title": "This deck was built in pieces",
+  "ink": "#ffffff",
+  "elements": [
+    {
+      "type": "image",
+      "x": 90,
+      "y": 250,
+      "w": 700,
+      "src": "pieces.svg",
+      "alt": "A map with coloured plots, and three folders feeding into one page",
+      "enter": "fade"
+    },
+    {
+      "type": "list",
+      "x": 880,
+      "y": 260,
+      "w": 620,
+      "size": 40,
+      "items": [
+        "One map gives every stop a plot",
+        "Each stop lives in its own folder",
+        "One command joins them"
+      ]
+    }
+  ],
+  "notes": "The file map.json holds the canvas and gives each stop a place. Every stop is a folder with its own words and pictures, so several agents can write at once. The assembler checks the pieces and makes one HTML file."
+}

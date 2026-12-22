@@ -1,0 +1,28 @@
+{
+  "title": "You can steer anyone, any time",
+  "ink": "#ffffff",
+  "elements": [
+    {
+      "type": "list",
+      "x": 90,
+      "y": 225,
+      "w": 560,
+      "size": 40,
+      "items": [
+        "**Pause** or **resume**",
+        "**Stop**",
+        "**Redirect** with new orders"
+      ]
+    },
+    {
+      "type": "text",
+      "x": 780,
+      "y": 225,
+      "w": 700,
+      "text": "Say it in the chat, or add **--review** to approve the plan and every phase.",
+      "size": 40,
+      "step": 1
+    }
+  ],
+  "notes": "Orders can go to one worker, a department or everyone, and take effect at the worker's next step. By default the studio runs from idea to delivery by itself. With --review it stops for your OK after the plan and after each phase."
+}

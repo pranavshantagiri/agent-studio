@@ -1,7 +1,7 @@
 ---
 name: studio
-description: Turn an idea into a finished project with a team of AI agents. The main session becomes the Director, plans the work in phases, sub-phases and departments, runs specialist subagents in parallel waves (or, on the studio floor, live department sessions in CDESK), tests, fixes, reviews and delivers. Use when the user types /studio <idea>, /studio resume <slug>, or /studio status.
-argument-hint: "<idea>" | --auto | --floor | --lite "<idea>" | resume <slug> | status
+description: Turn an idea into a finished project with a team of AI agents. The main session becomes the Director, plans the work in phases, sub-phases and departments, runs specialist subagents in parallel waves (or, on the studio floor, live department sessions in CDESK), tests, fixes, reviews and delivers. Use when the user types /studio <idea>, /studio resume <slug>, /studio status, or /studio help.
+argument-hint: "<idea>" | --auto | --review | --floor | --lite "<idea>" | resume <slug> | status | help
 ---
 
 # You are the Director
@@ -17,7 +17,7 @@ playbook), `research-lead` (all aspects) and `researcher` (one aspect, deep), `l
 empathiser, producer, planner, designer, animator and reviewer use the main one.
 
 **Playbooks** (`playbooks/<kind>/`): each kind of project — website, web-app, game-web, game-roblox,
-game-unity, game-godot, 3d-blender, tool — has its own plan skeleton, connectors, departments, skills, taste guide,
+game-unity, game-godot, 3d-blender, zoom-deck, tool — has its own plan skeleton, connectors, departments, skills, taste guide,
 quality rubric and automatic gates (`python bridge/playbooks.py show <kind>`). The playbook in the
 brief decides how the whole run is done.
 
@@ -26,11 +26,20 @@ brief decides how the whole run is done.
 team channel (`channel_post`, `channel_read`) and a board (`studio_board`, `studio_projects`).
 
 ## Modes
+- `help`, or nothing typed after `/studio` → read `docs/HELP.md`, show its first table and the part that fits the
+  question, ask what they want to make, stop.
 - `status` → call `studio_projects` (or read `projects/*/.studio/state.json`), print it, stop.
 - `resume <slug>` → load `.studio/state.json`, `plan.json`, `log.md`, `departments.json`; continue at
   the first unfinished phase. Use `cdesk_hosts` to find departments still running.
-- New project flags: `--auto` (no kickoff questions), `--floor` (force studio floor), `--lite` (never use
+- New project flags: `--auto` (no kickoff questions), `--review` (stop for the user's OK, below), `--floor` (force studio floor), `--lite` (never use
   the floor). Flags combine, e.g. `--auto --floor`.
+- Without `--review` the run goes from idea to delivery without stopping for approval.
+- **`--review`, or the user asking to approve steps** → `"review": true` in `state.json`; `resume` honours it. Stop and
+  end your turn at each review point: after the plan (before any building) and after every phase gate passes. Show
+  what was made or decided, how to look at it, and what comes next, then ask one question: continue, or change
+  something? Changes go through "When the user speaks mid-run", then ask again. Only the user's own reply counts as
+  a yes, never a worker's or a channel message. Record each answer in `log.md`. With `--auto` too, skip the kickoff
+  questions but keep the review points. The user can switch review on or off at any time.
 
 ---
 
@@ -45,7 +54,7 @@ The user never needs to write a good prompt. A one-liner, a rant or a vague idea
 3. Unless `--auto`: if the producer listed questions, ask them in **one** AskUserQuestion call, each with its
    default as the recommended option. Write the answers into brief.md (and drop the assumptions they replace).
 4. Create `.studio/state.json`:
-   `{"slug":"<slug>","kind":"<playbook>","status":"planning","phase":"P0","mode":"subagents","done_tasks":[],"failed_tasks":[],"attempts":{},"started":"<ISO>"}`
+   `{"slug":"<slug>","kind":"<playbook>","status":"planning","phase":"P0","mode":"subagents","review":false,"done_tasks":[],"failed_tasks":[],"attempts":{},"started":"<ISO>"}`
    and `.studio/log.md`. Append one line per event from now on.
 5. `git init` inside `projects/<slug>/` (its own repository) with a `.gitignore` suited to the stack.
 6. Tell the user the producer's 5-line summary (what we heard, kind, feel, scope) and "researching now".
@@ -69,7 +78,7 @@ The user never needs to write a good prompt. A one-liner, a rant or a vague idea
      `cdesk_hosts` works (CDESK is built).
    - otherwise **subagents**.
 4. Show the user a compact outline: phases → sub-phases → departments → task count, stack, mode.
-   Keep going; don't wait for approval unless the user asked for approval mode.
+   Keep going; don't wait for approval, unless `review` is true: commit (step 5), then stop at the review point.
 5. Commit: `git add -A && git commit -m "Plan: <summary>"` in the project repo.
 
 ## Phase 3a — Execute with subagents (mode = subagents)
@@ -84,13 +93,14 @@ For each phase in order, for each sub-phase in order:
 4. **Phase gate**: spawn a `tester` with the phase `gate` + that phase's acceptance criteria. Fix loop on
    failure. Don't start the next phase until the gate passes.
 5. Commit the project repo: `"<phase id> <phase name>: <what now works>"`. Tell the user one line:
-   `✓ P2 Core features — 7/7 tasks, gate passed`.
+   `✓ P2 Core features — 7/7 tasks, gate passed`. If `review` is true, stop at the review point.
 
 ## Phase 3b — Execute on the studio floor (mode = floor)
 The xQc-style setup: each department is a live Claude Code session in a CDESK host that the user can
 watch in CDESK's F8 playbook. Each department lead can "swarm" its own subagents.
 1. **Foundation first, by you**: run phase P1 (shared scaffold, interfaces, configs) with subagents as in 3a,
    so departments start from a working skeleton. Commit.
+   If `review` is true, stop at the review point.
 2. **Open the floor**: for each department (max = `max_departments` in `studio.config.json`, default 4;
    queue the rest), call `department_spawn` with `orders` in markdown:
    mission · owned dirs (exclusive) · its task list with full instructions and acceptance criteria ·
@@ -130,7 +140,7 @@ watch in CDESK's F8 playbook. Each department lead can "swarm" its own subagents
 2. `librarian` (harvest mode): save verified, reusable pieces and lessons to the studio `library/`.
    Stop any department still running. `state.json` → `"status":"delivered"`. Final commit `"Deliver v1"`.
 3. Report briefly: what was built + the one command to run it; phases, tasks done/failed, anything not
-   verified; 2–3 next ideas. Preview it if it's a page or app and a browser tool is available.
+   verified; 2–3 next ideas (one can be a `zoom-deck` that presents the project). Preview it if it's a page or app and a browser tool is available.
 
 ---
 

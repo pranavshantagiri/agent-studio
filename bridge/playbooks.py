@@ -75,6 +75,7 @@ def run_gate(kind, gate, project, studio=None, timeout=GATE_TIMEOUT):
     if need and not shutil.which(need):
         res["out_tail"] = "skipped: tool not found: %s" % need
         return res
+    project = Path(project).resolve()  # gates run from the project folder, so a relative path would break
     studio = str(Path(studio) if studio else ROOT)
     cmd = cmd.replace("{project}", str(project)).replace("{studio}", studio)
     # make "python" resolve to the running interpreter

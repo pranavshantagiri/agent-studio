@@ -1,0 +1,31 @@
+{
+  "title": "A rough idea is enough to start",
+  "elements": [
+    {
+      "type": "text",
+      "x": 90,
+      "y": 215,
+      "w": 640,
+      "text": "Type **/studio** and a sentence, a rant or a vague hunch.",
+      "size": 40
+    },
+    {
+      "type": "card",
+      "x": 790,
+      "y": 225,
+      "w": 340,
+      "title": "Empathiser",
+      "text": "Works out who it's for."
+    },
+    {
+      "type": "card",
+      "x": 1160,
+      "y": 225,
+      "w": 340,
+      "title": "Producer",
+      "text": "Writes the brief for you.",
+      "step": 1
+    }
+  ],
+  "notes": "Two agents work here. The empathiser asks who this is for and what would disappoint them. The producer turns the user's words into a full brief. The studio asks at most three questions, and they can be skipped."
+}

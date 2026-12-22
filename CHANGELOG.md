@@ -1,6 +1,14 @@
 # Changelog
 
 ## Unreleased
+- **Zoom decks**: the `zoom-deck` skill (zooming, Prezi-style presentations as one offline HTML file) is now part of
+  the studio, with a `zoom-deck` playbook. A deck can be split into a `map.json` and one folder per stop, so
+  several agents build one canvas at once; `assemble.py` joins and checks them (`docs/ZOOM-DECK.md`).
+  Example: a tour of the studio in `docs/examples/studio-tour/`.
+- **`/zoom <what you want>`**: short command for a complete deck, from a topic or from your own content.
+- **`/studio --review`** (`.\studio.ps1 -Review`): stops for your OK after the plan and after every phase gate. Off by default.
+- Fixed: automatic playbook gates failed when given a relative project path (`projects/<slug>`).
+- **Help**: `/studio help` and `.\studio.ps1 -Help` show `docs/HELP.md`; `.\studio.ps1 -Deck "<topic>"` starts a deck.
 - **Godot playbook** (`playbooks/game-godot/`, `environments/game-godot/`) with a vetted stack: Jolt physics
   (built in, experimental), Terrain3D, Voxel Tools, Effekseer (unverified), NavigationServer/Recast. Addons are
   added only with the user's OK.

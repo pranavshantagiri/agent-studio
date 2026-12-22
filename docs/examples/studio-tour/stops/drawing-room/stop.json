@@ -1,0 +1,23 @@
+{
+  "title": "Every file gets one owner",
+  "elements": [
+    {
+      "type": "text",
+      "x": 90,
+      "y": 215,
+      "w": 660,
+      "text": "The planner splits the work into tasks, and gives each task its own files.",
+      "size": 40
+    },
+    {
+      "type": "card",
+      "x": 850,
+      "y": 225,
+      "w": 650,
+      "title": "Why it matters",
+      "text": "Two agents never edit the same file at the same time.",
+      "step": 1
+    }
+  ],
+  "notes": "This is what makes parallel work safe. Each task lists the files it owns, what it depends on, and how a tester will check it. On the table, each colour is one owner."
+}

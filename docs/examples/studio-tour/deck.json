@@ -1,0 +1,324 @@
+{
+  "title": "A tour of Agent Studio",
+  "theme": {
+    "preset": "paper",
+    "cards": "outlined",
+    "ink": "#22302f",
+    "panelInk": "#22302f",
+    "panel": "#fffdf6",
+    "accent": "#a8432b",
+    "bg": "#dfe9e4"
+  },
+  "world": {
+    "w": 6400,
+    "h": 3600,
+    "background": "world.svg",
+    "decor": [
+      {
+        "src": "decor/cloud.svg",
+        "x": 5150,
+        "y": 420,
+        "w": 620,
+        "motion": "float"
+      },
+      {
+        "src": "decor/wheel.svg",
+        "x": 3465,
+        "y": 2374,
+        "w": 230,
+        "motion": "spin"
+      },
+      {
+        "src": "decor/reel.svg",
+        "x": 4385,
+        "y": 1426,
+        "w": 160,
+        "motion": "spin"
+      }
+    ]
+  },
+  "path": [
+    "overview",
+    "front-desk",
+    "reading-room",
+    "drawing-room",
+    "workshop",
+    "one-bench",
+    "workshop",
+    "test-lab",
+    "control-booth",
+    "loading-bay",
+    "overview"
+  ],
+  "notes": "This building is the whole studio. An idea comes in at the front door on the left and leaves from the loading bay on the right. Every room is a phase of the work.",
+  "frames": [
+    {
+      "id": "front-desk",
+      "x": 265,
+      "y": 1917,
+      "w": 1400,
+      "title": "A rough idea is enough to start",
+      "elements": [
+        {
+          "type": "text",
+          "x": 90,
+          "y": 215,
+          "w": 640,
+          "text": "Type **/studio** and a sentence, a rant or a vague hunch.",
+          "size": 40
+        },
+        {
+          "type": "card",
+          "x": 790,
+          "y": 225,
+          "w": 340,
+          "title": "Empathiser",
+          "text": "Works out who it's for."
+        },
+        {
+          "type": "card",
+          "x": 1160,
+          "y": 225,
+          "w": 340,
+          "title": "Producer",
+          "text": "Writes the brief for you.",
+          "step": 1
+        }
+      ],
+      "notes": "Two agents work here. The empathiser asks who this is for and what would disappoint them. The producer turns the user's words into a full brief. The studio asks at most three questions, and they can be skipped."
+    },
+    {
+      "id": "reading-room",
+      "x": 265,
+      "y": 987,
+      "w": 1400,
+      "title": "Look wide first, then dig",
+      "elements": [
+        {
+          "type": "card",
+          "x": 90,
+          "y": 225,
+          "w": 440,
+          "title": "Research lead",
+          "text": "Surveys everything once."
+        },
+        {
+          "type": "card",
+          "x": 570,
+          "y": 225,
+          "w": 440,
+          "title": "Researchers",
+          "text": "Take one hard question each.",
+          "step": 1
+        },
+        {
+          "type": "card",
+          "x": 1050,
+          "y": 225,
+          "w": 440,
+          "title": "Librarian",
+          "text": "Finds what can be reused.",
+          "step": 2
+        }
+      ],
+      "notes": "The research lead looks at audience, competitors, tools and risks, then lists the questions worth a deep dive. Up to four researchers take one each. The librarian checks what earlier projects left on the shelf."
+    },
+    {
+      "id": "drawing-room",
+      "x": 1765,
+      "y": 987,
+      "w": 1400,
+      "title": "Every file gets one owner",
+      "elements": [
+        {
+          "type": "text",
+          "x": 90,
+          "y": 215,
+          "w": 660,
+          "text": "The planner splits the work into tasks, and gives each task its own files.",
+          "size": 40
+        },
+        {
+          "type": "card",
+          "x": 850,
+          "y": 225,
+          "w": 650,
+          "title": "Why it matters",
+          "text": "Two agents never edit the same file at the same time.",
+          "step": 1
+        }
+      ],
+      "notes": "This is what makes parallel work safe. Each task lists the files it owns, what it depends on, and how a tester will check it. On the table, each colour is one owner."
+    },
+    {
+      "id": "workshop",
+      "x": 1765,
+      "y": 1917,
+      "w": 1400,
+      "title": "Up to four agents build at once",
+      "elements": [
+        {
+          "type": "text",
+          "x": 90,
+          "y": 215,
+          "w": 860,
+          "text": "Builders, a designer and an animator, each at their own bench.",
+          "size": 40
+        },
+        {
+          "type": "text",
+          "x": 90,
+          "y": 350,
+          "w": 700,
+          "text": "Look closer at bench two",
+          "goto": "one-bench",
+          "enter": "pop",
+          "step": 1
+        }
+      ],
+      "notes": "Four is the limit on purpose: more agents cost more and can freeze a PC. Big projects can run whole departments as live sessions in CDESK instead. Next, look at the screen on the second bench."
+    },
+    {
+      "id": "one-bench",
+      "x": 2221,
+      "y": 2420,
+      "w": 110,
+      "title": "This deck was built in pieces",
+      "ink": "#ffffff",
+      "elements": [
+        {
+          "type": "image",
+          "x": 90,
+          "y": 250,
+          "w": 700,
+          "src": "stops/one-bench/pieces.svg",
+          "alt": "A map with coloured plots, and three folders feeding into one page",
+          "enter": "fade"
+        },
+        {
+          "type": "list",
+          "x": 880,
+          "y": 260,
+          "w": 620,
+          "size": 40,
+          "items": [
+            "One map gives every stop a plot",
+            "Each stop lives in its own folder",
+            "One command joins them"
+          ]
+        }
+      ],
+      "notes": "The file map.json holds the canvas and gives each stop a place. Every stop is a folder with its own words and pictures, so several agents can write at once. The assembler checks the pieces and makes one HTML file."
+    },
+    {
+      "id": "test-lab",
+      "x": 3265,
+      "y": 1917,
+      "w": 1400,
+      "title": "Nothing is done until it's tested",
+      "elements": [
+        {
+          "type": "card",
+          "x": 90,
+          "y": 225,
+          "w": 440,
+          "title": "Tester",
+          "text": "Runs it and keeps the proof."
+        },
+        {
+          "type": "card",
+          "x": 570,
+          "y": 225,
+          "w": 440,
+          "title": "Debugger",
+          "text": "Finds the cause and fixes it.",
+          "step": 1
+        },
+        {
+          "type": "card",
+          "x": 1050,
+          "y": 225,
+          "w": 440,
+          "title": "Reviewer",
+          "text": "Judges the whole thing.",
+          "step": 2
+        }
+      ],
+      "notes": "The tester never fixes code and the builder never marks their own work as done. A failure goes to the debugger and back to the tester, up to three times. After that the studio re-plans that piece, or reports honestly that it failed."
+    },
+    {
+      "id": "control-booth",
+      "x": 3265,
+      "y": 987,
+      "w": 1400,
+      "title": "You can steer anyone, any time",
+      "ink": "#ffffff",
+      "elements": [
+        {
+          "type": "list",
+          "x": 90,
+          "y": 225,
+          "w": 560,
+          "size": 40,
+          "items": [
+            "**Pause** or **resume**",
+            "**Stop**",
+            "**Redirect** with new orders"
+          ]
+        },
+        {
+          "type": "text",
+          "x": 780,
+          "y": 225,
+          "w": 700,
+          "text": "Say it in the chat, or add **--review** to approve the plan and every phase.",
+          "size": 40,
+          "step": 1
+        }
+      ],
+      "notes": "Orders can go to one worker, a department or everyone, and take effect at the worker's next step. By default the studio runs from idea to delivery by itself. With --review it stops for your OK after the plan and after each phase."
+    },
+    {
+      "id": "loading-bay",
+      "x": 4765,
+      "y": 1917,
+      "w": 1400,
+      "title": "You leave with something that runs",
+      "titleBox": {
+        "x": 90,
+        "y": 70,
+        "w": 1420,
+        "size": 84
+      },
+      "elements": [
+        {
+          "type": "card",
+          "x": 90,
+          "y": 225,
+          "w": 440,
+          "title": "A project folder",
+          "text": "With its own Git history."
+        },
+        {
+          "type": "card",
+          "x": 570,
+          "y": 225,
+          "w": 440,
+          "title": "One command",
+          "text": "To run it, in the README.",
+          "step": 1
+        },
+        {
+          "type": "card",
+          "x": 1050,
+          "y": 225,
+          "w": 440,
+          "title": "A straight report",
+          "text": "Including what wasn't tested.",
+          "step": 2
+        }
+      ],
+      "notes": "Every project gets its own folder and its own Git repository. The final report says what was built, how to run it, and anything that could not be verified. Then go back out and look at the whole building again."
+    }
+  ]
+}

@@ -1,5 +1,6 @@
 import importlib.util
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -16,7 +17,7 @@ spec = importlib.util.spec_from_file_location("slop", SLOP)
 slop = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(slop)
 
-KINDS = {"website", "web-app", "game-web", "game-roblox", "game-unity", "3d-blender", "tool"}
+KINDS = {"website", "web-app", "game-web", "game-roblox", "game-unity", "3d-blender", "zoom-deck", "tool"}
 
 SLOPPY_HTML = """<!doctype html><html><head><style>
 body{font-family:'Inter',sans-serif}
@@ -87,6 +88,8 @@ class Playbooks(unittest.TestCase):
         self.assertEqual(ws.detect("a roblox obby game")[0][0], "game-roblox")
         self.assertEqual(ws.detect("a snake browser game with phaser")[0][0], "game-web")
         self.assertEqual(ws.detect("a cli tool to convert csv")[0][0], "tool")
+        self.assertEqual(ws.detect("a zooming presentation about coffee")[0][0], "zoom-deck")
+        self.assertEqual(ws.detect("make a ppt for my class")[0][0], "zoom-deck")
         self.assertEqual(ws.detect("zzz qqq"), [])
         scores = ws.detect("portfolio landing page")
         self.assertTrue(all(s > 0 for _, s in scores))
@@ -111,6 +114,12 @@ class Playbooks(unittest.TestCase):
             slow = ws.run_gate("x", {"name": "s", "command": 'python -c "import time; time.sleep(5)"'}, d, timeout=1)
             self.assertFalse(slow["ok"])
             self.assertIn("timeout", slow["out_tail"])
+
+    def test_zoom_deck_gates_accept_a_relative_project_path(self):
+        project = os.path.relpath(ROOT / "docs" / "examples" / "studio-tour")
+        for name in ("pieces fit", "deck complete"):
+            r = ws.run_gate("zoom-deck", name, project)
+            self.assertTrue(r["ok"], r["out_tail"])
 
     def test_cli(self):
         out = subprocess.run([sys.executable, str(ROOT / "bridge" / "playbooks.py"), "list"],

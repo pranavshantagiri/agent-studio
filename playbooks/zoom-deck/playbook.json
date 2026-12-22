@@ -1,0 +1,80 @@
+{
+  "kind": "zoom-deck",
+  "title": "Zooming presentation",
+  "description": "Prezi-style presentation: a camera flies around one illustrated canvas. One offline HTML file, not .pptx.",
+  "match_words": [
+    "presentation",
+    "presentations",
+    "prezi",
+    "zoom deck",
+    "zoom-deck",
+    "zooming presentation",
+    "slides",
+    "slideshow",
+    "slide deck",
+    "keynote",
+    "talk",
+    "ppt",
+    "infinite canvas"
+  ],
+  "environment": "web-app",
+  "departments": [
+    {
+      "name": "canvas",
+      "agent": "designer",
+      "owns_dirs": ["map.json", "world.svg", "decor/"],
+      "focus": "the picture, the plots and the route"
+    },
+    {
+      "name": "stops",
+      "agent": "builder",
+      "owns_dirs": ["stops/"],
+      "focus": "one task per stops/<id>/ folder: words, pictures, notes, reveals"
+    },
+    {
+      "name": "qa",
+      "agent": "tester",
+      "owns_dirs": [".studio/qa/", ".studio/evidence/"],
+      "focus": "looks at every stop, rehearses the talk"
+    }
+  ],
+  "agents": ["designer", "builder", "animator", "tester"],
+  "skills": ["zoom-deck", "design", "animation"],
+  "gates": [
+    {
+      "name": "pieces fit",
+      "command": "python \"{studio}/.claude/skills/zoom-deck/scripts/assemble.py\" \"{project}\" --check --allow-missing",
+      "when": "phase",
+      "required": true
+    },
+    {
+      "name": "deck complete",
+      "command": "python \"{studio}/.claude/skills/zoom-deck/scripts/assemble.py\" \"{project}\" --check",
+      "when": "final",
+      "required": true
+    },
+    {
+      "name": "nothing overlaps",
+      "command": null,
+      "when": "phase",
+      "required": true,
+      "how": "Build, open deck.html and run zoomDeck.audit() in the page; it must return an empty list. It measures every stop, revealed or not."
+    },
+    {
+      "name": "seen by eye",
+      "command": null,
+      "when": "phase",
+      "required": true,
+      "how": "Screenshot the overview and every stop with all steps revealed at 1600 x 900 into .studio/evidence/. All text readable over the art."
+    },
+    {
+      "name": "rehearsal",
+      "command": null,
+      "when": "final",
+      "required": true,
+      "how": "Open deck.html from disk and go start to end with the Right key only, then back with Left. Zero console errors, zero network requests. Repeat with reduced motion on: the camera cuts and nothing is lost."
+    }
+  ],
+  "rubric": "quality.md",
+  "taste": "taste.md"
+}

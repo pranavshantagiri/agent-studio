@@ -1,0 +1,2 @@
+# Generated decks embed their pictures byte for byte, so never convert line endings here.
+docs/examples/studio-tour/** -text

@@ -1,0 +1,24 @@
+{
+  "title": "Up to four agents build at once",
+  "elements": [
+    {
+      "type": "text",
+      "x": 90,
+      "y": 215,
+      "w": 860,
+      "text": "Builders, a designer and an animator, each at their own bench.",
+      "size": 40
+    },
+    {
+      "type": "text",
+      "x": 90,
+      "y": 350,
+      "w": 700,
+      "text": "Look closer at bench two",
+      "goto": "one-bench",
+      "enter": "pop",
+      "step": 1
+    }
+  ],
+  "notes": "Four is the limit on purpose: more agents cost more and can freeze a PC. Big projects can run whole departments as live sessions in CDESK instead. Next, look at the screen on the second bench."
+}

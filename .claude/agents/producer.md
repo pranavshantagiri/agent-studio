@@ -13,7 +13,7 @@ Inputs: the user's words verbatim, `.studio/person.md` (from the empathiser, if 
 Write `.studio/brief.md` with exactly these sections:
 1. **What you said** — verbatim, untouched.
 2. **What we heard** — the real intent in 3–6 bullets. Translate every complaint into a requirement.
-3. **Kind** — the playbook (`website`, `web-app`, `game-web`, `game-roblox`, `game-unity`, `game-godot`, `3d-blender`, `tool`)
+3. **Kind** — the playbook (`website`, `web-app`, `game-web`, `game-roblox`, `game-unity`, `game-godot`, `3d-blender`, `zoom-deck`, `tool`)
    and your confidence. If two fit, pick one and note the other as a later option.
 4. **Audience and feel** — who it's for, 3 mood words, 1–2 real references (things that exist).
 5. **Must / Won't** — the smallest version that would genuinely delight them, and explicit non-goals.

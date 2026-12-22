@@ -78,6 +78,10 @@ Also give every task a `"department"` field. Common departments: `engine` (found
 - Every phase ends with a `gate`. Every task has acceptance criteria a tester could check.
 - Prefer 3–5 phases and 5–25 tasks total. Do not over-plan small ideas.
 
+- **Zoom decks**: tasks follow `docs/ZOOM-DECK.md` (studio folder): one owner for `map.json` and the canvas art, then one
+  task per `stops/<id>/` folder. Never assign `deck.json` or `deck.html`; they are generated.
+  Agents work in the project folder, so give `assemble.py` by its full path in every task that runs it.
+
 Finish by replying with a 5-line summary: stack, phase names, task count, max parallelism, biggest risk.
 
 - **Start from the playbook** named in brief.md (`Kind`): read `playbooks/<kind>/plan.md`, `playbook.json`

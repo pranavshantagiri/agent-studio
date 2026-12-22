@@ -41,10 +41,13 @@ cd $HOME\Desktop\agent-studio
 |---|---|
 | `/studio <idea>` | New project. Up to 3 quick questions if the idea is vague. |
 | `/studio --auto <idea>` | No questions — fully hands-off. |
+| `/studio --review <idea>` | Stops for your OK after the plan and after each phase. |
 | `/studio --floor <idea>` | Force the studio floor (departments live in CDESK). |
 | `/studio --lite <idea>` | Never use the floor (cheapest). |
 | `/studio resume <slug>` | Continue a stopped project. |
 | `/studio status` | Status of every project. |
+| `/studio help` | What to type, and what to do when something goes wrong ([docs/HELP.md](docs/HELP.md)). |
+| `/zoom <what you want>` | A zooming, Prezi-style presentation as one offline HTML file. |
 | `/swarm <job>` | "Swarm it": split a job into parallel agents right now. |
 
 Each idea is built in `projects/<slug>/`, its own git repo with a commit per phase.
@@ -108,6 +111,14 @@ and CDESK is built. Otherwise everything runs as subagents inside one session.
 
 Limits: ≤ 4 subagents at once, ≤ 4 departments on the floor (`max_departments`). More agents cost
 more and can freeze a PC; xQc's crashed at 53.
+
+## Zooming presentations
+
+The `zoom-deck` skill builds presentations where a camera flies around one big picture. Use `/zoom <what presentation you
+want>` (or `/zoom-deck`, the same thing) for a quick one, with your own notes and photos or just a topic, or give `/studio` the topic and a crew builds it: one agent draws the canvas, others each write their
+own stop at the same time, and `assemble.py` joins them into a single HTML file that works offline. Open
+[docs/examples/studio-tour/deck.html](docs/examples/studio-tour/deck.html) in a browser and press the right arrow
+for a tour of the studio itself. How it works: [docs/ZOOM-DECK.md](docs/ZOOM-DECK.md).
 
 ## The bridge: `studio-bridge` ↔ CDESK
 

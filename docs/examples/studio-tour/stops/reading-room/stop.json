@@ -1,0 +1,32 @@
+{
+  "title": "Look wide first, then dig",
+  "elements": [
+    {
+      "type": "card",
+      "x": 90,
+      "y": 225,
+      "w": 440,
+      "title": "Research lead",
+      "text": "Surveys everything once."
+    },
+    {
+      "type": "card",
+      "x": 570,
+      "y": 225,
+      "w": 440,
+      "title": "Researchers",
+      "text": "Take one hard question each.",
+      "step": 1
+    },
+    {
+      "type": "card",
+      "x": 1050,
+      "y": 225,
+      "w": 440,
+      "title": "Librarian",
+      "text": "Finds what can be reused.",
+      "step": 2
+    }
+  ],
+  "notes": "The research lead looks at audience, competitors, tools and risks, then lists the questions worth a deep dive. Up to four researchers take one each. The librarian checks what earlier projects left on the shelf."
+}
