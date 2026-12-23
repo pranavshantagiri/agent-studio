@@ -24,7 +24,8 @@ missing, ask before installing.
    Read `SKILL/references/slides-format.md` and the `art-direction` skill.
 2. Write `slides.json` in the user's folder with its pictures beside it. Choose each slide's kind from what it says, and vary
    them. Only use facts, numbers and quotes the user gave you or that you looked up; put where they came from in `source`.
-   Write notes for every slide. If the user has a deck they like, or a company one, use `match`.
+   Give the cover, the end and one or two in between a picture that fills the slide (make one with `SKILL/scripts/diorama.py`, or
+   use the user's photos), and mix light, bold and dark slides. Write notes for every slide. If the user has a deck they like, or a company one, use `match`.
 3. `python SKILL/scripts/make_pptx.py slides.json`. Fix every error, and the warnings too, or know why one is fine.
 4. Look at every slide (below), then hand over `slides.pptx`. Say that everything on it is editable, charts included.
    Offer the flying version once.

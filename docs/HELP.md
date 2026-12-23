@@ -48,7 +48,8 @@ Just say it in the chat: "pause the tester", "make it darker", "stop everything"
 | F | Full screen |
 | Mouse wheel, drag | Look around; Right returns to the talk |
 
-Try the examples: open `docs/examples/studio-tour/deck.html` or `docs/examples/deep-sea/deck.html`.
+Try the examples: open `docs/examples/studio-tour/deck.html`, `docs/examples/deep-sea/deck.html`, or the biggest,
+`docs/examples/the-box/deck.html`. The same folder has ordinary slides (`slides.pptx`) and their flying copy.
 
 ## PowerPoint
 

@@ -132,19 +132,28 @@ PowerPoint: the words, pictures and notes are real objects you can edit, and the
 | How the studio works | [deck.html](docs/examples/studio-tour/deck.html) | [deck.pptx](docs/examples/studio-tour/deck.pptx) | [scene.py](docs/examples/studio-tour/scene.py) |
 | How deep is the sea? | [deck.html](docs/examples/deep-sea/deck.html) | [deck.pptx](docs/examples/deep-sea/deck.pptx) | [scene.py](docs/examples/deep-sea/scene.py) |
 
+### Bigger canvases
+
+A canvas can hold a whole journey. This one follows a red shipping container from a factory to a shop, 11 stops on one picture:
+
+![The camera flying over a tabletop world: factory, lorry, port, ship, train, town and shop](docs/media/the-box.webp)
+
+Open it: [deck.html](docs/examples/the-box/deck.html), [deck.pptx](docs/examples/the-box/deck.pptx), and the scene as code,
+[world.py](docs/examples/the-box/world.py).
+
 ### Ordinary slides, and making them fly
 
 `/ppt <topic> --plain` makes normal slides. The charts, tables, words and notes can all be edited in PowerPoint, and it can
 copy the colours and fonts of a deck you already have.
 
-![Six slides about the ocean: a cover with a paper whale, a bar chart, a big 98%, three steps, an anglerfish and three questions](docs/media/plain-slides.webp)
+![Nine slides about shipping containers: a red box on a crane, the number 194,582, a cargo ship, two charts, road, rail and sea, four steps and a table](docs/media/slides.webp)
 
 `/ppt --fly talk.pptx` takes any finished PowerPoint, lays its slides on one board and flies between them:
 
 ![The same slides on one board, with the camera moving from slide to slide in PowerPoint](docs/media/flying.webp)
 
-Open the example: [slides.pptx](docs/examples/plain-slides/slides.pptx), [the flying copy](docs/examples/plain-slides/slides-flying.pptx),
-and [the file they were made from](docs/examples/plain-slides/slides.json).
+Open the example: [slides.pptx](docs/examples/the-box/slides.pptx), [the flying copy](docs/examples/the-box/slides-flying.pptx),
+and [the file they were made from](docs/examples/the-box/slides.json).
 
 The zoom decks' pictures are real 3D scenes, built and lit by a short Python file in [Blender](https://www.blender.org), so an agent can
 make a new one for your topic. Without Blender, decks use your photos or drawn art.

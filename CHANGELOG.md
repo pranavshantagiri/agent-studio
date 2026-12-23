@@ -1,8 +1,13 @@
 # Changelog
 
 ## Unreleased
+- **Bigger zoom decks**: a canvas can now be 12800 x 7200, four times the old area. Each stop can have a `close` picture, so
+  diving in stays sharp, in the browser and in PowerPoint. `"hideTitle": "away"` keeps a crowded overview clean. Example:
+  `docs/examples/the-box/deck.html`, 11 stops from a factory to a pair of trainers.
+- **Ordinary slides redesigned**: pictures that fill the slide, much larger type, light, bold and dark slides, charts across the full
+  width. It warns when words are hard to read on a picture.
 - **Ordinary PowerPoint slides**: `/ppt <topic> --plain`. `make_pptx.py` turns a short `slides.json` into 13 kinds of slide with
-  native charts, tables and notes, in four styles or the colours and fonts of an existing .pptx. Example: `docs/examples/plain-slides/`.
+  native charts, tables and notes, in four styles or the colours and fonts of an existing .pptx. Example: `docs/examples/the-box/slides.pptx`.
 - **Make any PowerPoint fly**: `/ppt --fly talk.pptx`. `fly_pptx.py` lays the slides on one board and moves between them with Morph,
   in a copy; `--html` also makes a browser version.
 - Fixed: after a budget limit fired once it never fired again, even when spend had dropped and climbed back.
