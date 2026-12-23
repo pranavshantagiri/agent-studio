@@ -7,6 +7,7 @@ splits a deck into pieces that different agents own, and joins them again with `
 | You want | Use | Who works |
 |---|---|---|
 | A PowerPoint file | `/ppt <topic>` | the same, then `to_pptx.py` |
+| Ordinary slides | `/ppt <topic> --plain` | one agent writes `slides.json`, then `make_pptx.py` |
 | A quick deck | `/zoom <topic>` | one agent writes `deck.json` directly |
 | A crafted deck | `/studio a zooming presentation about <topic>` | the `zoom-deck` playbook: a crew on one canvas |
 

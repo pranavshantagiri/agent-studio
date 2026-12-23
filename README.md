@@ -52,6 +52,8 @@ cd $HOME\Desktop\agent-studio
 | `/studio status` | Status of every project. |
 | `/studio help` | What to type, and what to do when something goes wrong ([docs/HELP.md](docs/HELP.md)). |
 | `/ppt <what you want>` | A designed, editable PowerPoint file with camera flights between slides. |
+| `/ppt <what you want> --plain` | Ordinary PowerPoint slides, with real charts and tables. |
+| `/ppt --fly talk.pptx` | A flying copy of a PowerPoint you already have. |
 | `/zoom <what you want>` | A zooming, Prezi-style presentation as one offline HTML file. |
 | `/no-ai-credit [idea]` | No AI co-author lines in your commits, from the start or cleaned up afterwards. |
 | `/swarm <job>` | "Swarm it": split a job into parallel agents right now. |
@@ -130,7 +132,21 @@ PowerPoint: the words, pictures and notes are real objects you can edit, and the
 | How the studio works | [deck.html](docs/examples/studio-tour/deck.html) | [deck.pptx](docs/examples/studio-tour/deck.pptx) | [scene.py](docs/examples/studio-tour/scene.py) |
 | How deep is the sea? | [deck.html](docs/examples/deep-sea/deck.html) | [deck.pptx](docs/examples/deep-sea/deck.pptx) | [scene.py](docs/examples/deep-sea/scene.py) |
 
-The pictures are real 3D scenes, built and lit by a short Python file in [Blender](https://www.blender.org), so an agent can
+### Ordinary slides, and making them fly
+
+`/ppt <topic> --plain` makes normal slides. The charts, tables, words and notes can all be edited in PowerPoint, and it can
+copy the colours and fonts of a deck you already have.
+
+![Six slides about the ocean: a cover with a paper whale, a bar chart, a big 98%, three steps, an anglerfish and three questions](docs/media/plain-slides.webp)
+
+`/ppt --fly talk.pptx` takes any finished PowerPoint, lays its slides on one board and flies between them:
+
+![The same slides on one board, with the camera moving from slide to slide in PowerPoint](docs/media/flying.webp)
+
+Open the example: [slides.pptx](docs/examples/plain-slides/slides.pptx), [the flying copy](docs/examples/plain-slides/slides-flying.pptx),
+and [the file they were made from](docs/examples/plain-slides/slides.json).
+
+The zoom decks' pictures are real 3D scenes, built and lit by a short Python file in [Blender](https://www.blender.org), so an agent can
 make a new one for your topic. Without Blender, decks use your photos or drawn art.
 
 For a bigger deck, `/studio a zooming presentation about <topic>` puts a crew on it: one agent makes the canvas and others each

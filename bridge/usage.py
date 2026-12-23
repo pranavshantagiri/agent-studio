@@ -217,6 +217,9 @@ def check_budgets(worker: dict, summary: dict, cfg: dict) -> list[dict]:
         if not applicable or not limit or limit <= 0:
             continue
         level = "limit" if usd >= limit else "warn" if usd >= warn_at * limit else None
+        # Spend is a rolling total. Once it has dropped back, the same limit must be able to fire again.
+        for lv in {"limit": (), "warn": ("limit",), None: ("warn", "limit")}[level]:
+            changed = state.pop(f"{scope}|{target}|{lv}", None) is not None or changed
         if not level:
             continue
         levels = ["warn", "limit"] if level == "limit" else ["warn"]
@@ -267,6 +270,8 @@ def track(hook_data: dict, worker: dict, force: bool = False) -> list[dict]:
 
 # ------------------------------------------------------------------ CLI
 def main() -> None:
+    if hasattr(sys.stdout, "reconfigure"):  # older Windows consoles can't print every character
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     s = summarize()
     print(f"Spend (≈ API-equivalent, last 24 h): {format_usd(s['total_usd'])}  "
           f"{s['total_tokens']:,} tokens")

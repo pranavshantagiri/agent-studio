@@ -1,6 +1,12 @@
 # Changelog
 
 ## Unreleased
+- **Ordinary PowerPoint slides**: `/ppt <topic> --plain`. `make_pptx.py` turns a short `slides.json` into 13 kinds of slide with
+  native charts, tables and notes, in four styles or the colours and fonts of an existing .pptx. Example: `docs/examples/plain-slides/`.
+- **Make any PowerPoint fly**: `/ppt --fly talk.pptx`. `fly_pptx.py` lays the slides on one board and moves between them with Morph,
+  in a copy; `--html` also makes a browser version.
+- Fixed: after a budget limit fired once it never fired again, even when spend had dropped and climbed back.
+- Fixed: `python bridge/usage.py` crashed on older Windows consoles.
 - **PowerPoint mode**: `/ppt <what you want>` and `.\studio.ps1 -Ppt`. `to_pptx.py` turns a zoom deck into a .pptx with editable
   text, pictures, links, steps and notes; one cropped picture and the Morph transition do the camera flight.
 - **Better-looking decks**: `diorama.py` builds lit miniature and cut-paper scenes with Blender; new `plain` cards (words straight

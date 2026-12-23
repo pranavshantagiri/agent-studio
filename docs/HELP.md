@@ -9,7 +9,9 @@ Type these in Claude Code with this folder open. You don't need a polished promp
 | Build something new, start to finish | `/studio <idea>` |
 | The same, but approve each step | `/studio --review <idea>` |
 | Do one job quickly with several agents | `/swarm <job>` |
-| Make a PowerPoint file | `/ppt <what presentation you want>` |
+| Make a PowerPoint file that flies | `/ppt <what presentation you want>` |
+| Make ordinary PowerPoint slides | `/ppt <what you want> --plain` |
+| Make a PowerPoint you already have fly | `/ppt --fly talk.pptx` |
 | Make a zooming presentation for the browser | `/zoom <what presentation you want>` |
 | Make a zooming presentation with a whole crew | `/studio a zooming presentation about <topic>` |
 | Keep AI credit out of commits, or remove it | `/no-ai-credit` |
@@ -53,6 +55,13 @@ Try the examples: open `docs/examples/studio-tour/deck.html` or `docs/examples/d
 `/ppt why we should switch to solar, 6 slides, for the school board` gives you `deck.pptx`. Text, pictures, links and speaker
 notes are real PowerPoint objects that you can edit. The scene behind them is one picture, and the Morph transition flies
 across it. PowerPoint 2019, 2021 and Microsoft 365 play the flight; older versions show a fade.
+
+**Ordinary slides.** Add `--plain`, or just say "normal slides". You get `slides.pptx` with editable charts, tables, text and
+notes, in one of four styles or in the colours and fonts of a deck you already have.
+
+**Make any deck fly.** `/ppt --fly talk.pptx` lays its slides on one board and moves a camera between them. You get a copy,
+`talk-flying.pptx`; your file isn't changed. It takes pictures of the slides with PowerPoint on Windows. The board is a
+picture, so to change a slide, edit the original and run it again.
 
 Already have a zoom deck? `python .claude/skills/zoom-deck/scripts/to_pptx.py <deck folder>`. It needs
 `python -m pip install python-pptx pillow`. A .pptx uses fonts from the computer it opens on, so choose them with

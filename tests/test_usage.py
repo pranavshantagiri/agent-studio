@@ -148,6 +148,17 @@ class SummaryBudgetTests(Base):
         cfg2["budgets"]["worker_usd"] = 1.1
         self.assertEqual([e["level"] for e in usage.check_budgets(w, s, cfg2)], ["limit"])
 
+    def test_limit_works_again_after_spend_drops(self):
+        w = self.worker("w1")
+        s = {"by_worker": {"w1": 1.2}, "by_dept": {}, "by_project": {}, "total_usd": 1.2}
+        level = lambda usd: [e["level"] for e in (s["by_worker"].update(w1=usd), usage.check_budgets(w, s, CFG))[1]]
+        self.assertEqual(level(1.2), ["limit"])
+        self.assertEqual(level(1.3), [])
+        self.assertEqual(level(0.5), [])  # yesterday's spend has aged out
+        self.assertEqual(level(1.1), ["limit"])
+        self.assertEqual(level(0.9), [])  # already warned on the way up
+        self.assertEqual(level(1.1), ["limit"])
+
     def test_enforce_writes_pause_order(self):
         events = [{"scope": "department", "target": "dept:d1", "usd": 11, "limit": 10, "level": "limit"},
                   {"scope": "worker", "target": "w1", "usd": 0.9, "limit": 1, "level": "warn"}]
