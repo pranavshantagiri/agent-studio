@@ -7,6 +7,7 @@
   in a copy; `--html` also makes a browser version.
 - Fixed: after a budget limit fired once it never fired again, even when spend had dropped and climbed back.
 - Fixed: `python bridge/usage.py` crashed on older Windows consoles.
+- Fixed: removing AI credit twice within one second failed, because both backups wanted the same name.
 - **PowerPoint mode**: `/ppt <what you want>` and `.\studio.ps1 -Ppt`. `to_pptx.py` turns a zoom deck into a .pptx with editable
   text, pictures, links, steps and notes; one cropped picture and the Morph transition do the camera flight.
 - **Better-looking decks**: `diorama.py` builds lit miniature and cut-paper scenes with Blender; new `plain` cards (words straight

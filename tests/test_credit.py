@@ -76,6 +76,16 @@ class Repo(unittest.TestCase):
         self.assertIn("backup/before-credit-strip", self.git("branch"))
         self.assertEqual(self.git("status", "--porcelain"), "")
 
+    def test_twice_in_one_second(self):
+        real, credit.time.strftime = credit.time.strftime, lambda *a: "20260101-000000"
+        self.addCleanup(setattr, credit.time, "strftime", real)
+        for name in "abc":
+            self.commit(name, f"{name}\n\n{AI}")
+            code, out = self.run_main("strip")
+            self.assertEqual(code, 0, out)
+        self.assertNotIn("Opus", self.git("log", "--format=%B"))
+        self.assertEqual(self.git("branch").count("backup/"), 3)
+
     def test_first_commit_can_be_cleaned(self):
         self.commit("a", f"Root\n\n{AI}")
         self.assertEqual(self.run_main("strip")[0], 0)

@@ -108,6 +108,9 @@ def strip(repo, pushed=False):
     branch = git(repo, "symbolic-ref", "--short", "HEAD")
     old = git(repo, "rev-parse", "HEAD")
     backup = f"backup/before-credit-strip-{time.strftime('%Y%m%d-%H%M%S')}"
+    name, n = backup, 2
+    while git(repo, "rev-parse", "-q", "--verify", f"refs/heads/{backup}", check=False):  # twice in one second
+        backup, n = f"{name}-{n}", n + 1
     parent = git(repo, "rev-parse", "-q", "--verify", f"{todo[0]}^", check=False)
     for h in git(repo, "rev-list", "--reverse", f"{todo[0]}^..HEAD" if parent else "HEAD").split():
         fields = git(repo, "show", "-s", "--format=%an%x00%ae%x00%aI%x00%cn%x00%ce%x00%cI", h).split("\0")
